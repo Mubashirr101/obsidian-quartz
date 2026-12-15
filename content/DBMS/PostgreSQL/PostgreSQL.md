@@ -16,7 +16,7 @@ created: 2026-08-04
 # 🐘 PostgreSQL - Map of Content
 
 > [!abstract] What is PostgreSQL?
-> **PostgreSQL** ("Postgres") is a powerful, open-source, object-relational database system known for standards compliance, extensibility, and advanced features like JSONB, window functions, full-text search, and custom types. This folder is a full command and syntax reference, organized the same way as the [[Pandas/00-Pandas-MOC|Pandas]], [[NumPy/00-NumPy-MOC|NumPy]], and [[Scikit-learn/00-Sklearn-MOC|Scikit-learn]] folders.
+> **PostgreSQL** ("Postgres") is a powerful, open-source, object-relational database system known for standards compliance, extensibility, and advanced features like JSONB, window functions, full-text search, and custom types. This folder is a full command and syntax reference, organized the same way as the [[pandas|Pandas]], [[numpy|NumPy]], and [[Sklearn|Scikit-learn]] folders.
 
 ```sql
 -- The classic sanity check

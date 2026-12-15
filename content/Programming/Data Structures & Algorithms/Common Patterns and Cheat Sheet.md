@@ -97,4 +97,4 @@ best = float("inf")     # or float("-inf") for maximum-tracking
 
 ## Full Index
 
-See [[DSA in Python]] for the complete list of notes in this folder, organized by category.
+See [[Data Structures & Algorithms|DSA in Python]] for the complete list of notes in this folder, organized by category.

@@ -11,6 +11,7 @@ configuration:
   ignorePatterns:
     - private
     - templates
+    - assets/excalidraw
     - .obsidian
   theme:
     fontOrigin: googleFonts
