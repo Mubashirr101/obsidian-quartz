@@ -15,5 +15,6 @@ title: Clustering
 
 1. Kmeans Clustering
 2. Hierarchical Clustering
-3. Silhouette Clustering
-4. DBSCAN 
+3. DBSCAN
+
+> [!note] The **silhouette score** is not a clustering method: it evaluates how well-separated clusters are, and is commonly used to choose $k$ for KMeans. 

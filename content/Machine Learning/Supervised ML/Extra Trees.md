@@ -23,7 +23,7 @@ tags:
 Say the node has to split on "hours studied" with values `1, 2, 3, 4.5, 5, 6, 7.5, 8, 9`:
 
 - **Decision Tree / Random Forest:** try every midpoint (1.5, 2.5, 3.75, 4.75 ...), compute Gini for each, choose the best → $4.75$ (perfect split)
-- **Extra Trees:** draw one random threshold per candidate feature, e.g. $2.2$ and $6.4$, and keep whichever of those is best → $6.4$
+- **Extra Trees:** draw **one random threshold** between the min and max of each candidate feature (here, say, $6.4$), then keep whichever feature's random split is best → maybe $6.4$, not the perfect $4.75$
 
 The chosen split is worse for that one tree, but:
 

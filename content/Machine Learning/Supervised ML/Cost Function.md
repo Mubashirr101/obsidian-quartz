@@ -39,17 +39,17 @@ eg: $\frac{d}{dx}(x^2) = 2x$ (since $x^n \to nx^{n-1}$) but since it's divided b
 > In SEF, squaring is done so we don't get any negative values.
 
 > [!warning] 
-> In linear regression, the cost function $$\frac{\sum (y - \hat{y})^2}{2n}$$ is the **Mean Squared Error (MSE)**, or SEF divided by $2n$ and not to be confused with SEF alone: $$\frac{\sum (y - \hat{y})^2}{n}$$
+> In linear regression, the cost function $$\frac{\sum (y - \hat{y})^2}{2n}$$ is **half the Mean Squared Error (MSE)**. The MSE itself is $$\frac{\sum (y - \hat{y})^2}{n}$$ and the plain sum $\sum (y - \hat{y})^2$ is the Sum of Squared Errors (SSE). The extra $\frac{1}{2}$ doesn't move the minimum, it only tidies up the derivative.
 
 
 solving of cost func
 
-minimize -> $$ J(\theta_0, \theta_1) = \frac{1}{2m} \sum_{i=1}^{m} \left( h_\theta(x^{(i)}) - y^{(i)} \right)^2 $$ by adjusting the $$J(\theta_0, \theta_1)$$
+minimize -> $$ J(\theta_0, \theta_1) = \frac{1}{2m} \sum_{i=1}^{m} \left( h_\theta(x^{(i)}) - y^{(i)} \right)^2 $$ by adjusting $\theta_0$ and $\theta_1$
 Step 1 :
 ![](assets/excalidraw/ml/hypothesis-s1.light.svg)
 
 Calculation:
- So if $J(\theta_1)=1$ ,
+ So if $\theta_1=1$ ,
   $$J(\theta_1) = \frac{1}{2m} \sum_{i=1}^{3} \left( h_\theta(x^{(i)}) - y^{(i)} \right)^2 $$ 
  > here, no $\theta_0$ since its equal to 0
 

@@ -12,10 +12,10 @@ tags:
 ***Diagram :***
 
 ![AI-ML-venn](AI-ML-venn.light.svg)
-- **Artificial Intelligence :**  A system/program that can execute a task without a need of human intervention.
+- **Artificial Intelligence :**  A system/program that can perform tasks that normally need human intelligence (reasoning, learning, perception, decision-making) without step-by-step human instructions.
 - **Machine Learning :** Its a subset of AI, which means it is a technique to train an AI models. It also provides a way to analyze the datasets, visualize patterns in it to help in model training.
 - **Deep Learning :** Is is a subset of ML, which means it is a technique to train AI models that are more complex than ones trained using just ML. It makes use of neural networks to achieve higher accuracy.
-- **Data Science :** It is a field of study which includes all the above practices and techniques.
+- **Data Science :** It is a field of study that uses statistics, data analysis, visualization and the above techniques (ML/DL) to extract insights from data. It overlaps with AI rather than containing it.
 # 2. Types of Machine Learning algorithms
 
 ***Diagram:***

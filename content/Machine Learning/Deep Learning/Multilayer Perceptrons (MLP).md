@@ -37,7 +37,7 @@ Without an activation, stacking layers is pointless: a linear function of a line
 With non-linear activations (ReLU, sigmoid, tanh), each layer can bend the space a little more, so MLPs can solve problems like XOR that a single perceptron can't.
 
 > [!tip] Universal Approximation Theorem
-> An MLP with even **one hidden layer** and enough neurons can approximate any continuous function. Deeper networks usually do it with far fewer neurons.
+> An MLP with even **one hidden layer** and enough neurons can approximate any continuous function (on a bounded input range, with a non-linear activation) as closely as you like. Deeper networks usually do it with far fewer neurons.
 
 ## Counting parameters
 

@@ -15,4 +15,4 @@ title: Supervised ML
 ## Types of Supervised Machine Learning Algorithms:
 
 1. [[Machine Learning/Supervised ML/Regression|Regression]] *(Used if output is continuous)*
-2. [[Machine Learning/Supervised ML/Classification|Classification]] *(Used if output is discreet)*
+2. [[Machine Learning/Supervised ML/Classification|Classification]] *(Used if output is discrete)*
