@@ -1,6 +1,6 @@
 unlisted: true
 formulas:
-  last_edited: file.mtime.relative()
+  last_edited: file.mtime.format("YYYY-MM-DD")
 properties:
   file.name:
     displayName: Note
@@ -14,10 +14,12 @@ views:
         - file.ext == "md"
         - file.name != "index"
         - file.name != "changelog"
+        - file.name != "404"
+        - '!file.inFolder("tags")'
     order:
       - file.name
       - formula.last_edited
     sort:
-      - property: file.mtime
+      - property: file.modified
         direction: DESC
     limit: 100
