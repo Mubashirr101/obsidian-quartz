@@ -29,7 +29,6 @@ graph LR
 ```python
 df.groupby(
     by,                  # column name, list of columns, or function/mapping
-    axis=0,
     sort=True,             # sort group keys
     as_index=True,          # group keys become index of result
     dropna=True              # exclude NaN group keys
@@ -132,7 +131,7 @@ df.groupby("city").apply(summarize)
 ## Useful GroupBy Methods
 
 ```python
-df.groupby("city").size()          # row count per group (includes NaN keys unless dropna=True)
+df.groupby("city").size()          # row count per group (counts every row, even where values are NaN)
 df.groupby("city")["age"].count()   # non-null count per group
 df.groupby("city").ngroups           # number of groups
 df.groupby("city").groups             # dict: {group_key: index_labels}
@@ -151,7 +150,7 @@ df.groupby("city")["age"].rank()             # rank within group
 
 ```python
 df.groupby([df["date"].dt.year, df["date"].dt.month])["sales"].sum()
-df.groupby(pd.Grouper(key="date", freq="M"))["sales"].sum()   # resample-like monthly grouping
+df.groupby(pd.Grouper(key="date", freq="ME"))["sales"].sum()   # resample-like monthly grouping
 df.groupby(lambda idx: "even" if idx % 2 == 0 else "odd")     # group by index-based function
 ```
 

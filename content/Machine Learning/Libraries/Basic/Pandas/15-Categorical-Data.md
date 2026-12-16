@@ -46,6 +46,7 @@ df["city"].astype("category").memory_usage(deep=True)   # as category dtype — 
 ## Inspecting Categories
 
 ```python
+s = pd.Series(s)              # .cat works on a Series; a bare pd.Categorical has .categories/.codes directly
 s.cat.categories             # the distinct category values
 s.cat.ordered                 # True/False
 s.cat.codes                    # underlying integer codes (-1 for NaN)
@@ -100,8 +101,8 @@ pd.qcut(df["score"], q=4, labels=["Q1", "Q2", "Q3", "Q4"])   # equal-FREQUENCY b
 df.groupby("priority", observed=True)["value"].sum()
 ```
 
-> [!info] `observed=True` (recommended, becomes default in future pandas)
-> By default, `groupby()` on a categorical column includes **all** defined categories in the result — even ones with zero rows — producing extra rows filled with `0`/`NaN`. Pass `observed=True` to only show categories actually present in the data.
+> [!info] `observed=True` (the default since pandas 3.0)
+> Before pandas 3.0, `groupby()` on a categorical column included **all** defined categories in the result — even ones with zero rows — producing extra rows filled with `0`/`NaN`. Pass `observed=True` to only show categories actually present in the data.
 
 ---
 

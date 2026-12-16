@@ -25,7 +25,7 @@ df.loc[df["age"] > 25, "status"] = "adult"
 > `df[df["age"] > 25]` may return a **copy** rather than a **view**, so `["status"] = ...` on that intermediate result might modify a throwaway object instead of the original DataFrame. pandas can't always tell whether you got a view or a copy, hence the warning.
 
 > [!tip] Best fix
-> Enable Copy-on-Write (`pd.set_option("mode.copy_on_write", True)`, default in pandas 3.0+) and/or always use a single `.loc[row_condition, col]` assignment instead of chaining `[...][...]`.
+> Enable Copy-on-Write (`pd.set_option("mode.copy_on_write", True)` on pandas 2.x; always on in 3.0, where the chained version never modifies `df` and warns with `ChainedAssignmentError`) and/or always use a single `.loc[row_condition, col]` assignment instead of chaining `[...][...]`.
 
 ---
 

@@ -100,7 +100,7 @@ df.query("age > @threshold")          # reference external Python variable with 
 df.query("col1 == col2")              # compare two columns
 ```
 
-> [!tip] `.query()` is often faster than boolean masking on large DataFrames because it uses `numexpr` under the hood, and it's more readable for complex conditions.
+> [!tip] `.query()` can be faster than boolean masking on large DataFrames when the optional `numexpr` package is installed (pandas uses it under the hood), and it's more readable for complex conditions.
 
 ---
 
@@ -114,7 +114,7 @@ df.at["row1", "col1"] = 5
 ```
 
 > [!warning] Chained indexing (`df[df.a > 0]["b"] = 1`) is unsafe
-> This creates an intermediate copy, so the assignment may silently fail to update the original DataFrame and raises `SettingWithCopyWarning`. Always chain through a single `.loc[...]` call instead: `df.loc[df.a > 0, "b"] = 1`. See [[Machine Learning/Libraries/Basic/Pandas/19-Common-Errors-Gotchas]].
+> This creates an intermediate copy, so the assignment may silently fail to update the original DataFrame (pandas < 3.0 raises `SettingWithCopyWarning`; under pandas 3.0's Copy-on-Write it never updates the original and warns with `ChainedAssignmentError`). Always chain through a single `.loc[...]` call instead: `df.loc[df.a > 0, "b"] = 1`. See [[Machine Learning/Libraries/Basic/Pandas/19-Common-Errors-Gotchas]].
 
 ---
 

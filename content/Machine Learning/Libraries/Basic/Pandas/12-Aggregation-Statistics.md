@@ -76,7 +76,7 @@ df[["city", "gender"]].value_counts()             # combo frequency (multi-colum
 ## Correlation & Covariance
 
 ```python
-df.corr()                    # pairwise Pearson correlation matrix (numeric cols)
+df.corr(numeric_only=True)   # pairwise Pearson correlation matrix (errors on text columns without numeric_only)
 df.corr(method="spearman")     # rank-based correlation
 df.corr(method="kendall")
 df["a"].corr(df["b"])            # correlation between two specific Series

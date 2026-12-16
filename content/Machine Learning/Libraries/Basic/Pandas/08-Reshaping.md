@@ -97,7 +97,7 @@ df.stack()      # pivot innermost COLUMN level into the row index (wide -> long)
 df.unstack()     # pivot innermost ROW index level into columns (long -> wide)
 
 df.unstack(level=0)     # specify which index level to unstack
-df.stack(dropna=False)   # keep resulting NaN rows instead of dropping
+df.stack(future_stack=True)   # pandas 2.1+ new implementation, keeps NaN rows (default and only behavior in 3.0; dropna= no longer accepted)
 ```
 
 ```python

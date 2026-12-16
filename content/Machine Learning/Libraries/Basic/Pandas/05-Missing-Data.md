@@ -46,15 +46,15 @@ df.dropna(inplace=True)
 ```python
 df.fillna(0)                              # fill all NaN with a constant
 df.fillna({"age": 0, "city": "Unknown"})   # per-column fill values
-df.fillna(method="ffill")                  # forward-fill (propagate last valid value) — use df.ffill()
-df.fillna(method="bfill")                  # backward-fill — use df.bfill()
+df.ffill()                                 # forward-fill (propagate last valid value)
+df.bfill()                                 # backward-fill
 df["age"].fillna(df["age"].mean())         # fill with column mean
 df["age"].fillna(df["age"].median())       # fill with median (robust to outliers)
 df.ffill(limit=2)                          # limit consecutive fills
 ```
 
-> [!info] `method="ffill"/"bfill"` deprecated as a `fillna` kwarg
-> In modern pandas, prefer the dedicated methods `df.ffill()` and `df.bfill()` directly instead of passing `method=` to `fillna`.
+> [!info] `fillna(method="ffill"/"bfill")` is gone
+> Deprecated in pandas 2.1 and removed in 3.0 (`TypeError`). Use the dedicated methods `df.ffill()` and `df.bfill()` instead.
 
 ---
 

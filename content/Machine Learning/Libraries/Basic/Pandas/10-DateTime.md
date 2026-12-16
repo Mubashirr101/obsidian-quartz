@@ -21,7 +21,7 @@ pd.to_datetime(df["date_col"], format="%d-%m-%Y")   # explicit format = faster +
 pd.to_datetime(df["date_col"], errors="coerce")       # invalid parses -> NaT instead of error
 
 pd.date_range(start="2026-01-01", end="2026-01-10", freq="D")
-pd.date_range(start="2026-01-01", periods=12, freq="M")   # 12 month-end dates
+pd.date_range(start="2026-01-01", periods=12, freq="ME")   # 12 month-end dates ("M" before pandas 2.2)
 pd.Timestamp("2026-08-01 14:30:00")
 pd.Timestamp.now()
 ```
@@ -33,13 +33,13 @@ pd.Timestamp.now()
 | `D` | calendar day |
 | `B` | business day |
 | `W` | weekly |
-| `M` | month end |
+| `ME` | month end (`M` before pandas 2.2) |
 | `MS` | month start |
-| `Q` | quarter end |
-| `A` / `Y` | year end |
-| `H` | hourly |
-| `T` / `min` | minute |
-| `S` | second |
+| `QE` | quarter end (`Q` before 2.2) |
+| `YE` | year end (`A`/`Y` before 2.2) |
+| `h` | hourly (`H` before 2.2) |
+| `min` | minute (`T` before 2.2) |
+| `s` | second (`S` before 2.2) |
 
 ---
 
@@ -69,8 +69,8 @@ df["date"].dt.strftime("%d-%b-%Y")  # format as string
 ```python
 df = df.set_index("date")
 
-df["2026"]                       # all rows in year 2026
-df["2026-08"]                     # all rows in August 2026
+df.loc["2026"]                   # all rows in year 2026 (plain df["2026"] is a column lookup -> KeyError)
+df.loc["2026-08"]                 # all rows in August 2026
 df["2026-01-01":"2026-03-31"]      # inclusive date range slice
 df.between_time("09:00", "17:00")   # time-of-day filter (needs DatetimeIndex)
 df.at_time("09:30")
@@ -82,11 +82,11 @@ df.at_time("09:30")
 
 ```python
 df.resample("D").sum()          # daily totals
-df.resample("M").mean()          # monthly average
+df.resample("ME").mean()          # monthly average
 df.resample("W-MON").last()        # weekly, weeks ending Monday, last value
-df.resample("Q").agg({"sales": "sum", "customers": "nunique"})
+df.resample("QE").agg({"sales": "sum", "customers": "nunique"})
 
-df.resample("M").ffill()          # forward-fill when upsampling to higher frequency
+df.resample("ME").ffill()          # forward-fill when upsampling to higher frequency
 ```
 
 > [!tip] `resample` vs `groupby`

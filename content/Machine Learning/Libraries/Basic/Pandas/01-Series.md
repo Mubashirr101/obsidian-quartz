@@ -27,7 +27,7 @@ pd.Series(data=None, index=None, dtype=None, name=None, copy=None)
 | `index` | array-like of labels; defaults to `RangeIndex(0, n)` |
 | `dtype` | force a specific dtype |
 | `name` | name of the Series (becomes column name if put into a DataFrame) |
-| `copy` | copy input data (default `False` for array-like) |
+| `copy` | copy input data (pandas 3.0 copies NumPy arrays by default; earlier versions did not) |
 
 ---
 

@@ -134,7 +134,7 @@ df["is_urgent"] = df["subject"].str.contains("urgent", case=False, na=False)
 ```
 
 > [!warning] `NaN` propagates through `.str` methods
-> By default, most `.str` methods return `NaN` for missing values rather than raising an error, but boolean-returning methods like `.str.contains()` will also return `NaN` for missing inputs unless you pass `na=False`.
+> By default, most `.str` methods return `NaN` for missing values rather than raising an error, but boolean-returning methods like `.str.contains()` return `NaN`/`None` for missing inputs on `object` columns unless you pass `na=False` (pandas 3.0's default `str` dtype already returns `False`).
 
 ---
 

@@ -7,7 +7,7 @@ aliases: [apply, applymap, map, pipe]
 # Apply, Map & Vectorization
 
 > [!abstract] Definition
-> pandas provides several ways to run custom logic across data: `.map()` (Series, element-wise), `.apply()` (Series or DataFrame, element/row/column-wise), the deprecated `.applymap()` (now `.map()` at the DataFrame level), and `.pipe()` (function chaining). Whenever possible, prefer **vectorized** operations over these — they're implemented in C and are far faster.
+> pandas provides several ways to run custom logic across data: `.map()` (Series, element-wise), `.apply()` (Series or DataFrame, element/row/column-wise), the old `.applymap()` (renamed to `DataFrame.map()` in 2.1, removed in 3.0), and `.pipe()` (function chaining). Whenever possible, prefer **vectorized** operations over these — they're implemented in C and are far faster.
 
 ---
 
@@ -73,7 +73,7 @@ df[["a", "b"]].apply(lambda col: col.max() - col.min())    # per-column range
 
 ```python
 df.map(lambda x: x * 2 if isinstance(x, (int, float)) else x)   # pandas >= 2.1
-df.applymap(lambda x: round(x, 2))    # older pandas versions (deprecated in 2.1+)
+df.applymap(lambda x: round(x, 2))    # pandas < 2.1 only (deprecated in 2.1, removed in 3.0)
 ```
 
 ---

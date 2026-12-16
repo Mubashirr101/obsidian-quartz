@@ -110,7 +110,8 @@ df.to_json(
 )
 
 # From/to a JSON string directly
-df = pd.read_json(json_string)
+from io import StringIO
+df = pd.read_json(StringIO(json_string))   # wrap literal JSON in StringIO (a bare string is treated as a file path in pandas 3.0)
 json_str = df.to_json()
 
 pd.json_normalize(nested_dict_or_list)   # flatten nested JSON into a DataFrame
@@ -150,7 +151,7 @@ print(items)
 # Output: ['apple', 'banana', 'cherry']
 
 with open("output.txt", "r") as file:
-    # Reads the file and splits the text wherever there is a comma
+    # Reads the file and splits the text wherever there is a comma (for a file containing "apple,banana,cherry")
     items = file.read().split(",")
 
 print(items)

@@ -50,12 +50,13 @@ np.array([1, 2, 3]) // np.array([2, 2, 2])       # [0, 1, 1] — floor division
 ## dtype Upcasting Producing Unexpected Results
 
 ```python
-arr = np.array([1, 2, 3], dtype="int8")
-arr + 200          # overflow — int8 max is 127, wraps around silently in some cases
+arr = np.array([100, 120, 127], dtype="int8")
+arr + arr          # [-56, -16, -2] — int8 max is 127, so the sums wrap around silently
+arr + 200          # NumPy 2: OverflowError, the Python int 200 does not fit in int8
 ```
 
 > [!warning] Fixed-width integer types can silently overflow
-> Unlike Python's arbitrary-precision `int`, NumPy's `int8`/`int16`/`int32` wrap around on overflow without raising an error by default. Check value ranges before choosing a narrow dtype, or use `np.errstate` to catch it: `with np.errstate(over="raise"): ...`.
+> Unlike Python's arbitrary-precision `int`, NumPy's `int8`/`int16`/`int32` wrap around on overflow without raising an error or warning, and `np.errstate` does not catch integer overflow in array operations. Check value ranges before choosing a narrow dtype, or cast to a wider one first (`arr.astype("int64")`).
 
 ---
 
@@ -122,7 +123,7 @@ np.allclose(arr1, arr2)         # array-wide tolerance-based comparison
 
 ```python
 np.array([1, 2, "three"])     # dtype becomes '<U21' (unicode string) — all elements coerced!
-np.array([1, [2, 3], "x"])       # dtype becomes 'object' — loses vectorization entirely
+np.array([1, [2, 3], "x"], dtype=object)   # ragged input needs dtype=object (ValueError without it since NumPy 1.24) — loses vectorization entirely
 ```
 
 > Check `.dtype` after creating arrays from mixed or nested-irregular data — an unexpected `object` or string dtype silently disables fast vectorized math.

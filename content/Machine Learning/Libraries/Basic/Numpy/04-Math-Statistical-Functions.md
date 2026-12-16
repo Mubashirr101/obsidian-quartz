@@ -94,7 +94,7 @@ np.unique(arr, return_counts=True)            # + frequency counts
 np.intersect1d(a, b)
 np.union1d(a, b)
 np.setdiff1d(a, b)                                # values in a but not in b
-np.in1d(a, b)                                       # boolean: is each element of a in b?
+np.isin(a, b)                                       # boolean: is each element of a in b? (np.in1d is deprecated since NumPy 2.0)
 ```
 
 ---

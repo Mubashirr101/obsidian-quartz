@@ -23,7 +23,7 @@ import numpy as np
 ```
 
 > [!info] Version note
-> This vault assumes **pandas ≥ 2.x**. Where behavior changed from 1.x (e.g. Copy-on-Write, `SettingWithCopyWarning`, deprecated `.append()`), a callout flags it.
+> This vault assumes **pandas ≥ 2.2**, and the examples also run on **pandas 3.0** (current). Where behavior changed (e.g. Copy-on-Write, `SettingWithCopyWarning`, removed `.append()`/`.applymap()`, new frequency aliases like `"ME"`), a callout or comment flags it.
 
 ---
 
