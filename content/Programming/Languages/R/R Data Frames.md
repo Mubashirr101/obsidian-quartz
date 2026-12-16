@@ -86,7 +86,7 @@ cbind(students, extra_info)       # "column bind," places data frames side by si
 ```
 
 > [!warning] rbind requires matching columns
-> For `rbind()` to work, both data frames need the exact same column names in the same order. This is one of the most common errors beginners run into, especially when combining data pulled from two slightly different sources. Always check column names with `colnames()` on both data frames first if you run into an error here.
+> For `rbind()` to work, both data frames need the exact same set of column names (base R matches them by name, so the order can differ, but a missing or extra column is an error). This is one of the most common errors beginners run into, especially when combining data pulled from two slightly different sources. Always check column names with `colnames()` on both data frames first if you run into an error here.
 
 ## 🧮 Sorting a data frame
 

@@ -91,8 +91,8 @@ class(TRUE)      # returns "logical"
 TRUE & FALSE   # element wise AND, useful when comparing vectors
 TRUE | FALSE   # element wise OR
 !TRUE          # NOT, flips TRUE to FALSE
-TRUE && FALSE  # AND but only checks the first element, used in if statements
-TRUE || FALSE  # OR but only checks the first element, used in if statements
+TRUE && FALSE  # AND for single TRUE/FALSE values, used in if statements (R 4.3+ errors on longer vectors)
+TRUE || FALSE  # OR for single TRUE/FALSE values, used in if statements
 ```
 
 > [!tip] Single symbol versus double symbol logical operators

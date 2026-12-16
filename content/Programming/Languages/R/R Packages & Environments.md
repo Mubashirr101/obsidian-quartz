@@ -53,10 +53,10 @@ packageVersion("dplyr")       # checks which version of a specific package you h
 When you type a function name, R searches through a specific ordered list of environments, called the search path, to find a matching function, starting from your own current workspace and moving outward. When two loaded packages both define a function with the same name, the one loaded most recently "masks," or takes priority over, the earlier one.
 
 ```r
-library(dplyr)   # dplyr's filter() function
-library(stats)     # stats also has its own filter() function, for time series
+# stats (with its own time series filter()) is already attached when R starts
+library(dplyr)   # dplyr's filter() function, attached later, so it masks stats::filter
 
-filter(x, ...)      # this will now use dplyr's version, since dplyr was loaded second
+filter(x, ...)      # this will now use dplyr's version, since dplyr was attached more recently
 stats::filter(x, ...)  # explicitly specify the stats package version instead, overriding the default
 ```
 

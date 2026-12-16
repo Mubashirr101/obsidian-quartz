@@ -128,7 +128,7 @@ interval(ymd("2026-01-01"), ymd("2026-08-10")) / days(1)   # counts the number o
 ```
 
 > [!warning] months() versus a fixed number of days
-> Adding `months(1)` to a date is not the same thing as blindly adding 30 days, since lubridate correctly understands that months have varying lengths. Adding one month to January 31st, for example, correctly rolls into a valid date rather than accidentally landing on a nonexistent day like "February 31st."
+> Adding `months(1)` to a date is not the same thing as blindly adding 30 days, since lubridate correctly understands that months have varying lengths. But watch the edge case: `ymd("2026-01-31") + months(1)` returns `NA`, because "February 31st" does not exist. Use the special `%m+%` operator instead, `ymd("2026-01-31") %m+% months(1)`, which rolls back to the last valid day, 2026-02-28.
 
 ## 🔗 Where to go next
 

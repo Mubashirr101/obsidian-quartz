@@ -87,7 +87,7 @@ tryCatch(
 `try()` is a lighter weight tool than `tryCatch()`. It simply prevents an error from stopping your script, without giving you the same fine grained control over exactly how to respond to different condition types.
 
 ```r
-result <- try(log(-1), silent = TRUE)
+result <- try(log("a"), silent = TRUE)   # an error: non-numeric argument (log(-1) would only WARN and return NaN)
 if (inherits(result, "try-error")) {
   cat("That calculation failed\n")
 }

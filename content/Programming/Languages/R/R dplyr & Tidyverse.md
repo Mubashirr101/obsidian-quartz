@@ -96,7 +96,7 @@ students |>
 > The `n()` function is a small but extremely handy dplyr helper that simply counts how many rows exist in the current group, without needing to reference any specific column. It only works meaningfully inside dplyr verbs like `summarize()` or `mutate()`.
 
 > [!warning] Remember to ungroup afterward
-> After a `group_by()` and `summarize()` combination, the resulting table is technically still marked as grouped by whatever grouping you used, which can quietly affect further calculations you chain afterward. It is good practice to add `|> ungroup()` at the end of a grouped pipeline once you are done with the grouped operations, to avoid unexpected behavior later.
+> `summarize()` only peels off the LAST grouping column, so after `group_by(a, b) |> summarize(...)` the result is still grouped by `a` (and `group_by()` followed by `mutate()` or `filter()` keeps every grouping). That leftover grouping can quietly affect further calculations you chain afterward. It is good practice to add `|> ungroup()` at the end of a grouped pipeline once you are done with the grouped operations, to avoid unexpected behavior later.
 
 ## 🔗 join functions: combining two data frames
 

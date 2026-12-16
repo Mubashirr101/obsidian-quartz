@@ -45,7 +45,7 @@ print(results)
 ```
 
 > [!warning] if versus ifelse, a very common mix-up
-> Trying to use a regular `if` statement directly on a multi-element vector will only look at the first element and will typically throw a warning or error in modern versions of R. Whenever you are deciding something for every element of a vector at once, reach for `ifelse()` instead of `if`.
+> Trying to use a regular `if` statement directly on a multi-element vector throws an error in R 4.2 and later (older versions only warned and silently used the first element). Whenever you are deciding something for every element of a vector at once, reach for `ifelse()` instead of `if`.
 
 ## 🔁 The for loop
 
