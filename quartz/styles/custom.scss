@@ -2,7 +2,12 @@
 
 // put your custom CSS here!
 
-// Excalidraw diagrams: flip to dark in dark mode (same filter Excalidraw uses for its own dark exports)
+// Excalidraw diagrams: blend the diagram background into the page in both themes
+img[src*="excalidraw/"][src$=".svg"] {
+  mix-blend-mode: multiply; // white background -> page background, ink stays as is
+}
+
 :root[saved-theme="dark"] img[src*="excalidraw/"][src$=".svg"] {
-  filter: invert(93%) hue-rotate(180deg);
+  filter: invert(93%) hue-rotate(180deg); // flip to dark, like Excalidraw's own dark export
+  mix-blend-mode: lighten; // near-black background -> page background, light ink stays as is
 }
