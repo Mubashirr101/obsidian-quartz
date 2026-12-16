@@ -5,7 +5,8 @@ ExternalPlugin.Explorer({
   filterFn: (node) => {
     const hidden = ["changelog-data", "assets", "tags"]
     const name = node.displayName?.toLowerCase() ?? ""
-    return !hidden.includes(name)
+    const slug = node.slugSegment?.toLowerCase() ?? ""
+    return !hidden.includes(name) && !hidden.includes(slug)
   },
 })
 
