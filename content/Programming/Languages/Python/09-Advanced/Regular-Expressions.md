@@ -106,7 +106,7 @@ pattern.findall("42 apples, 13 oranges")
 ```
 
 > [!tip] `re.compile` for hot loops
-> If the same pattern is matched against many strings (inside a loop or called frequently), compile it once outside the loop rather than passing the raw pattern string to `re.search()` repeatedly, saving repeated internal compilation overhead.
+> If the same pattern is matched against many strings (inside a loop or called frequently), compile it once outside the loop rather than passing the raw pattern string to `re.search()` repeatedly. The `re` module does cache recently used patterns, so the speed gain is modest (it skips a cache lookup); the bigger win is often readability.
 
 ## Flags
 

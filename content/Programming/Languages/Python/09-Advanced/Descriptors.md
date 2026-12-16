@@ -71,7 +71,7 @@ class Circle:
 ## When You'd Actually Write One
 
 > [!tip] Realistic use cases
-> - A validation library reusing the same "must be positive", "must be a valid email", etc, checks across dozens of model classes (this is literally how Django's model fields and Pydantic-style validators work internally).
+> - A validation library reusing the same "must be positive", "must be a valid email", etc, checks across dozens of model classes (this is literally how Django's model fields and SQLAlchemy's mapped columns work internally).
 > - Lazy-loading an expensive attribute the first time it's accessed, shared across many classes.
 > - Logging every access to a particular attribute across an entire codebase.
 

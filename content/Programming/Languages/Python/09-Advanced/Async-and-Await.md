@@ -77,7 +77,7 @@ async def main():
 
 ```python
 async def main():
-    task1 = asyncio.create_task(async_task("A", 2))     # starts running immediately in background
+    task1 = asyncio.create_task(async_task("A", 2))     # scheduled right away; starts running as soon as main() hits an await
     task2 = asyncio.create_task(async_task("B", 1))
 
     print("Tasks started, doing other work...")

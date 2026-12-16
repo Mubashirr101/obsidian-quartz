@@ -128,7 +128,7 @@ Prefer explicit chaining: `raise RuntimeError("Failed") from original_error`. Se
 
 ## 10. Circular Imports
 
-Two modules importing from each other at the top level causes `ImportError`. See [[Modules-and-Imports]] for fixes.
+Two modules importing from each other at the top level can raise `ImportError` (with `from x import name`) or `AttributeError` (with `import x`, when a name is used before the other module finishes loading). See [[Modules-and-Imports]] for fixes.
 
 ## 11. Integer Division Confusion
 
@@ -164,7 +164,7 @@ Always catch a specific exception type. See [[Exceptions]].
 ```python
 result = ""
 for word in large_list_of_words:
-    result += word + " "     # creates a NEW string object every iteration, O(n^2) overall
+    result += word + " "     # can create a NEW string every iteration, O(n^2) worst case (CPython often optimizes this in place, but don't rely on it)
 ```
 
 Fix: accumulate in a list, then join once.

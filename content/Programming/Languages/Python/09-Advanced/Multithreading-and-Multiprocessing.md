@@ -50,7 +50,7 @@ threads = [threading.Thread(target=increment) for _ in range(4)]
 for t in threads: t.start()
 for t in threads: t.join()
 
-print(counter)     # often NOT 400,000, due to a race condition
+print(counter)     # may NOT be 400,000, due to a race condition (rarer on recent CPython, but never guaranteed)
 ```
 
 Fix with a `Lock`:
@@ -78,14 +78,14 @@ import multiprocessing
 def cpu_heavy(n):
     return sum(i * i for i in range(n))
 
-if __name__ == "__main__":         # REQUIRED on Windows, good practice everywhere
+if __name__ == "__main__":         # REQUIRED with the 'spawn' start method (Windows, macOS), good practice everywhere
     with multiprocessing.Pool(processes=4) as pool:
         results = pool.map(cpu_heavy, [10_000_000, 10_000_000, 10_000_000, 10_000_000])
     print(results)     # actually runs on 4 separate cores in parallel
 ```
 
 > [!warning] `if __name__ == "__main__":` guard is mandatory for multiprocessing
-> Without it, each spawned child process re-imports the script, which can trigger infinite process spawning on some platforms (especially Windows). Always guard multiprocessing entry points.
+> With the 'spawn' start method (the default on Windows and macOS), each child process re-imports the script. Without the guard, every child would try to start its own pool; Python detects this and raises a `RuntimeError` instead. Always guard multiprocessing entry points.
 
 ## `concurrent.futures`: A Simpler Unified Interface
 

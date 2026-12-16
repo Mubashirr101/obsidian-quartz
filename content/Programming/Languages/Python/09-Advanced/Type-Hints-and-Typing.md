@@ -33,7 +33,7 @@ is_active: bool = True
 def process(items: list[int]) -> dict[str, int]:
     ...
 
-def get_config() -> dict[str, str | int]:      # union type using |
+def get_config() -> dict[str, str | int]:      # union type using | (needs Python 3.10+)
     ...
 
 coordinates: tuple[float, float] = (12.9, 77.6)

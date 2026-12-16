@@ -116,6 +116,6 @@ except FileNotFoundError:
 ```python
 with open("data.txt") as f:
     f.read(5)          # read first 5 characters
-    f.tell()               # current position in the file, in bytes
+    f.tell()               # current position (a byte offset in binary mode; an opaque cookie in text mode, only for passing back to seek())
     f.seek(0)                # move back to the beginning
 ```

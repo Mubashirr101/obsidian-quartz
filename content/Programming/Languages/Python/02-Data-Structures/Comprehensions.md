@@ -89,7 +89,7 @@ total = sum(x**2 for x in range(1000))    # parentheses can be omitted when it's
 
 ## Performance Note
 
-Comprehensions are generally faster than equivalent `for` loops with `.append()` calls, because the looping happens in optimized C code internally rather than through repeated Python-level method lookups.
+Comprehensions are generally faster than equivalent `for` loops with `.append()` calls, because they compile to a specialized bytecode instruction for adding each item, skipping the repeated `.append` attribute lookup and method call on every iteration (the loop itself still runs as Python bytecode, not C).
 
 ```python
 # Faster

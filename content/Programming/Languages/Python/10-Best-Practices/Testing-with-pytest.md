@@ -102,6 +102,7 @@ def test_query(db_connection):
 ### Fixture Scope
 
 ```python
+# Pick ONE scope per fixture; the three lines are alternatives, not stacked decorators
 @pytest.fixture(scope="function")    # default: fresh instance for EVERY test
 @pytest.fixture(scope="module")        # shared across all tests in one file
 @pytest.fixture(scope="session")         # shared across the ENTIRE test run

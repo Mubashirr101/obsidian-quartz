@@ -109,4 +109,4 @@ MAX_RETRIES = 5
 PI = 3.14159
 ```
 
-For enforced immutability, use `typing.Final` (see [[Type-Hints-and-Typing]]) or an `Enum` (see [[Standard-Library-Highlights]]).
+To have reassignment flagged, use `typing.Final` (checked by mypy/pyright only, not at runtime, see [[Type-Hints-and-Typing]]) or an `Enum` (see [[Standard-Library-Highlights]]).
