@@ -66,7 +66,7 @@ created: 2026-07-22
 | `Ctrl+`` ` `` | Toggle formula view |
 | `Ctrl+Shift+Enter` | Legacy array formula entry |
 | `Shift+F3` | Insert Function dialog |
-| `Ctrl+[` | Trace precedents (jump to referenced cells) |
+| `Ctrl+[` | Select direct precedents (jump to the cells a formula references) |
 
 ## Tables & Filters
 | Shortcut | Action |

@@ -52,8 +52,8 @@ small memory footprint"]
 > Columns with few distinct values (Region, Status, Category) compress extremely well. Columns with mostly-unique values (transaction IDs, precise timestamps, GUIDs) compress poorly and bloat the model - remove unused high-cardinality columns entirely, or split a `DateTime` column into separate `Date` and `Time` columns (each far lower cardinality than the combined original) if time-of-day isn't actually needed.
 
 ```
-Model View > select a table > "..." or File > Options > check actual column sizes via
-  DAX Studio (external free tool) > "VertiPaq Analyzer" for a detailed breakdown
+Check actual table/column sizes with DAX Studio (free external tool) > Advanced > View Metrics
+  (the built-in "VertiPaq Analyzer" breakdown)
 ```
 
 ---
@@ -72,7 +72,7 @@ Power Query Editor > Remove Columns for anything not used in a relationship, vis
 ## Aggregations (Pre-Summarized Tables for Huge Fact Tables)
 
 ```
-Modeling > Manage Aggregations (on a smaller, pre-summarized table)
+Fields pane > right-click the smaller, pre-summarized table > Manage aggregations
 ```
 
 > [!info] What aggregations solve
@@ -91,7 +91,7 @@ Sales High = CALCULATE([Total Sales], Sales[Amount] > 1000)
 ```
 
 > [!tip] Prefer simple boolean filter arguments over `FILTER()` when possible
-> `CALCULATE(expr, Table[Column] > value)` can often be evaluated more efficiently by the storage engine than the equivalent `CALCULATE(expr, FILTER(Table, Table[Column] > value))` - reserve `FILTER` for genuinely complex, multi-column, or row-context-dependent conditions that a simple boolean can't express.
+> `CALCULATE(expr, Table[Column] > value)` is shorthand for `FILTER(ALL(Table[Column]), Table[Column] > value)` - it only iterates that one column's distinct values, while `FILTER(Table, ...)` iterates every row of the whole table. Note the two are not always identical in meaning: the boolean form REPLACES any existing filter on that column, while `FILTER(Table, ...)` keeps the existing filters. Reserve `FILTER` over a whole table for conditions a simple boolean can't express (e.g. ones involving measures).
 
 ```dax
 -- Use VAR to avoid recomputing the same sub-expression multiple times
@@ -129,7 +129,7 @@ RETURN DIVIDE(CurrentSales - PriorSales, PriorSales)
 ## Reduce Refresh Time
 
 ```
-Incremental Refresh (Premium/Fabric capacity): only refresh recent partitions of a large table, not full history
+Incremental Refresh (Pro, PPU, Premium/Fabric): only refresh recent partitions of a large table, not full history
 Disable "Auto Date/Time" (File > Options > Data Load) if not using the built-in date hierarchies - it silently creates a hidden date table PER date column, which adds up on large models
 ```
 

@@ -52,6 +52,9 @@ ls /
 | `/usr` | The bulk of installed user programs, libraries, and documentation |
 | `/var` | Variable data that changes often, such as logs, caches, and mail spools |
 
+> [!note] /bin, /sbin and /lib are often just links today
+> On most modern distributions (Fedora, Arch, Debian 12+, Ubuntu 20.04+) the "usr merge" has moved these into `/usr`, so `/bin` is a symlink to `/usr/bin`, `/sbin` to `/usr/sbin` and `/lib` to `/usr/lib`. Both paths still work.
+
 > [!warning] /root versus /home, easy to mix up
 > The root user's home folder is `/root`, a top level folder of its own, while every regular user's home folder lives inside `/home`, such as `/home/yourname`. These are two genuinely different locations, and confusing them, especially when writing scripts meant to run as different users, is a common source of "file not found" mistakes.
 
@@ -90,7 +93,7 @@ ln /path/to/original.txt hardlink.txt        # creates a HARD link
 ```
 
 > [!note] Symbolic links versus hard links
-> A symbolic link, often just called a "symlink," is essentially a small pointer file containing the path to the original file. If the original file gets deleted or moved, the symlink breaks and points nowhere. A hard link, by contrast, points directly at the same underlying data on disk as the original, meaning the file only truly disappears once every single hard link pointing to it has been removed. Symbolic links are far more common in everyday use, since they can point across different filesystems and clearly show where they lead, while hard links are more limited and largely used for specialized backup or deduplication purposes.
+> A symbolic link, often just called a "symlink," is essentially a small pointer file containing the path to the original file. If the original file gets deleted or moved, the symlink breaks and points nowhere. A hard link, by contrast, points directly at the same underlying data on disk as the original, meaning the file only truly disappears once every single hard link pointing to it has been removed. Symbolic links are far more common in everyday use, since they can point across different filesystems, can point to directories, and clearly show where they lead. Hard links cannot cross filesystems or (normally) point to directories, and are largely used for specialized backup or deduplication purposes.
 
 ## 🧾 The /proc and /sys virtual filesystems
 

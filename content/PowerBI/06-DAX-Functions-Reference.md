@@ -17,7 +17,7 @@ aliases: [DAX functions, SUMX, RELATED, FILTER]
 SUM(Sales[Amount])
 AVERAGE(Sales[Amount])
 MIN(Sales[Amount]) / MAX(Sales[Amount])
-COUNT(Sales[OrderID])              -- counts non-blank numeric/date/text values
+COUNT(Sales[OrderID])              -- counts non-blank number/date/text values
 COUNTA(Sales[OrderID])                -- counts non-blank values of ANY type
 COUNTROWS(Sales)                        -- counts rows in a table, ignoring column content entirely
 DISTINCTCOUNT(Sales[CustomerID])          -- count of unique values
@@ -26,8 +26,8 @@ COUNTBLANK(Sales[Discount])                 -- count of blank/null values
 
 | Function | Counts |
 |---|---|
-| `COUNT` | non-blank rows in a numeric/date/text column, EXCLUDING errors |
-| `COUNTA` | non-blank rows of any data type |
+| `COUNT` | non-blank values in a number/date/text column |
+| `COUNTA` | non-blank values of any data type (also counts TRUE/FALSE) |
 | `COUNTROWS` | total rows in a table expression, regardless of column values |
 | `DISTINCTCOUNT` | unique values in a column |
 
@@ -180,6 +180,7 @@ RANKX(table, expression, [value], [order], [ties])
 ## `TOPN` - Top N Rows by a Measure
 
 ```dax
+-- returns a TABLE, so use it as a calculated table or inside another function (not as a measure)
 Top 5 Customers by Sales = TOPN(5, Customers, [Total Sales], DESC)
 ```
 
@@ -189,7 +190,7 @@ Top 5 Customers by Sales = TOPN(5, Customers, [Total Sales], DESC)
 
 ```dax
 VALUES(Table[Column])              -- distinct values currently visible in filter context, as a table
-DISTINCT(Table[Column])              -- similar to VALUES, but excludes an implicit blank row in some edge cases
+DISTINCT(Table[Column])              -- like VALUES, but never adds the extra blank row VALUES shows for unmatched relationship keys
 SUMMARIZE(table, groupby_col, "New Col", expression)   -- SQL GROUP BY-like summarization
 ADDCOLUMNS(table, "New Col", expression)                  -- add a computed column to a table expression
 SELECTEDVALUE(Table[Column], alternate_result)              -- single selected value from a slicer, or a fallback if none/multiple selected

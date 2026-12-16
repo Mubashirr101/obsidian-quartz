@@ -83,11 +83,11 @@ User and group information is stored in a handful of plain, readable configurati
 ```bash
 cat /etc/passwd    # lists every user account, along with their UID, home directory, and default shell
 cat /etc/group       # lists every group and its members
-cat /etc/shadow        # stores encrypted password information, readable only by root, for security reasons
+sudo cat /etc/shadow   # stores hashed passwords, readable only by root, for security reasons
 ```
 
 > [!warning] /etc/passwd does not actually store passwords, despite the name
-> Despite its name, `/etc/passwd` has not actually stored real password information for a very long time, precisely because that file is readable by every user on the system, which would obviously be a serious security problem. Genuine encrypted password data lives instead in `/etc/shadow`, which is deliberately locked down so that only root can read it at all.
+> Despite its name, `/etc/passwd` has not actually stored real password information for a very long time, precisely because that file is readable by every user on the system, which would obviously be a serious security problem. The real password hashes (one-way hashed, not reversibly encrypted) live instead in `/etc/shadow`, which is deliberately locked down so that only root can read it at all.
 
 ## 🧮 Understanding a line from /etc/passwd
 

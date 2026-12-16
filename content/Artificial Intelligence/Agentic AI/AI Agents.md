@@ -29,6 +29,8 @@
     - Use reinforcement learning, supervised learning, etc.        
     - Example: AlphaGo learning to play Go by playing millions of games.
         
+>[!note] Types 1–5 are the classic agent types from Russell & Norvig (*AI: A Modern Approach*). "Autonomous" below describes a property (how independently an agent runs) rather than a separate design.
+
 6. **Autonomous Agents**
     
     - Operate with minimal human intervention.        

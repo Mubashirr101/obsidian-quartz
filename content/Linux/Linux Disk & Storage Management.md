@@ -26,8 +26,8 @@ Understanding how Linux sees and organizes physical storage, from checking how m
 `df`, short for "disk free," shows how much space is used and available across your mounted filesystems.
 
 ```bash
-df           # shows disk usage, in raw byte counts, across every mounted filesystem
-df -h          # "human readable" sizes, showing GB and MB instead of raw byte counts, almost always preferred
+df           # shows disk usage, in 1K blocks, across every mounted filesystem
+df -h          # "human readable" sizes, showing GB and MB instead of block counts, almost always preferred
 ```
 
 Example output, broken down:

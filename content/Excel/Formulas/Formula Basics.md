@@ -56,15 +56,21 @@ Every formula starts with `=` followed by a combination of operators, values, ce
 ```
 
 ## Named Ranges
-- Define via **Formulas → Define Name** or `Ctrl+F3`
+- Define via **Formulas → Define Name**; manage all names in the Name Manager (`Ctrl+F3`)
 - Usable directly in formulas: `=SUM(SalesData)`
 - Scope can be Workbook or Sheet-level
 
-## Order of Operations (PEMDAS)
+## Order of Operations
 1. Parentheses `()`
-2. Exponents `^`
-3. Multiplication / Division (left to right)
-4. Addition / Subtraction (left to right)
+2. Negation `-` (unary minus)
+3. Percent `%`
+4. Exponents `^`
+5. Multiplication / Division (left to right)
+6. Addition / Subtraction (left to right)
+7. Concatenation `&`
+8. Comparison `=  <  >  <=  >=  <>`
+
+> [!warning] Negation comes before `^` in Excel, so `=-2^2` returns `4`, not `-4`. Write `=-(2^2)` if you mean −4.
 
 ## Array vs Regular Formulas
 - Legacy array formulas entered with `Ctrl+Shift+Enter` (CSE) — shown as `{=FORMULA}`

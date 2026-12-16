@@ -58,7 +58,7 @@ Table visible, Chart hidden"]
 ## Buttons
 
 ```
-Insert > Buttons > choose a style (Blank, Back, Bookmark, Page Navigation, Q&A, Back)
+Insert > Buttons > choose a style (Blank, Back, Bookmark, Navigator, Q&A, arrows/info/help shapes...)
 ```
 
 ```
@@ -68,6 +68,8 @@ Format pane > Action > toggle On > Type:
   Web URL                  - open an external link
   Drillthrough                - jump to a drillthrough page (see 13-Hierarchies-Groups-Drillthrough), passing context
   Back                          - return to the previously viewed page/state
+  Q&A                           - open the Q&A natural-language box
+  Apply all slicers / Clear all slicers - apply pending slicer changes, or reset every slicer on the page
 ```
 
 > [!info] Buttons need "Action" turned ON to actually do anything
@@ -96,7 +98,7 @@ Bookmarks pane > select multiple bookmarks > Group
 ```
 
 > [!info] Why group bookmarks
-> A bookmark GROUP can be applied together (e.g. a "Reset Filters" group that resets several unrelated things at once), and grouping also visually organizes a long bookmark list into logical sections (e.g. "Navigation" bookmarks vs "Toggle View" bookmarks).
+> Groups organize a long bookmark list into logical sections (e.g. "Navigation" bookmarks vs "Toggle View" bookmarks), and in the Bookmarks pane's **View** mode you can step through just the bookmarks of one group like a slideshow. A group does NOT apply several bookmarks at once - only one bookmark's state is ever applied at a time.
 
 ---
 

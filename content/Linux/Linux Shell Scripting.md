@@ -32,7 +32,7 @@ chmod +x hello.sh   # grants execute permission, covered fully in Linux File Per
 ```
 
 > [!note] The shebang line explained
-> The very first line, `#!/bin/bash`, is called a "shebang," and it tells the operating system exactly which program should be used to interpret and run the rest of the file, in this case the bash shell specifically. Even though it starts with a `#`, which normally marks a comment in bash, this specific line at the very top of a file is treated specially by the system and is not just an ordinary comment. Leaving it out usually still lets the script run if you explicitly type `bash hello.sh`, but including it is what allows the script to be run directly as `./hello.sh` on its own.
+> The very first line, `#!/bin/bash`, is called a "shebang," and it tells the operating system exactly which program should be used to interpret and run the rest of the file, in this case the bash shell specifically. Even though it starts with a `#`, which normally marks a comment in bash, this specific line at the very top of a file is treated specially by the system and is not just an ordinary comment. Without it you can still run the script with `bash hello.sh`, and `./hello.sh` will usually still run too, but then it is interpreted by whatever shell you happen to be calling it from (often `sh`), which may not understand bash-only syntax. Including it makes `./hello.sh` reliably run under bash.
 
 ## 📦 Variables
 
@@ -93,7 +93,7 @@ fi
 | `-lt` | Less than | Numbers |
 | `-ge` | Greater than or equal to | Numbers |
 | `-le` | Less than or equal to | Numbers |
-| `==` | Equal to | Text (strings) |
+| `=` or `==` | Equal to (`=` is the portable POSIX form; `==` is a bash extension) | Text (strings) |
 | `!=` | Not equal to | Text (strings) |
 | `-z` | Is the string empty | Text (strings) |
 | `-f` | Does this file exist, and is it a regular file | Files |
@@ -160,7 +160,7 @@ echo "Sum is: $result"
 ```
 
 > [!tip] Use local for variables inside a function
-> Without the `local` keyword, a variable created inside a bash function is actually still a global variable by default, and could accidentally overwrite a variable of the same name being used elsewhere in the script. Explicitly marking a variable as `local` keeps it properly scoped to just that function, following the same protective principle covered for R functions in the R vault folder.
+> Without the `local` keyword, a variable created inside a bash function is actually still a global variable by default, and could accidentally overwrite a variable of the same name being used elsewhere in the script. Explicitly marking a variable as `local` keeps it properly scoped to just that function.
 
 ## 🧮 A complete practical example
 

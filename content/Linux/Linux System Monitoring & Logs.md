@@ -53,7 +53,7 @@ Example output:
 ```
 
 > [!note] Understanding the three load average numbers
-> These three numbers represent the average system load over the last 1 minute, 5 minutes, and 15 minutes respectively, giving you a quick sense of whether load has been rising, falling, or staying steady recently. A load average value roughly equal to the number of CPU cores available generally represents a fully but reasonably utilized system, while a value significantly higher than the core count suggests processes are genuinely queuing up and waiting for CPU time, a sign of real strain.
+> These three numbers represent the average system load over the last 1 minute, 5 minutes, and 15 minutes respectively, giving you a quick sense of whether load has been rising, falling, or staying steady recently. A load average value roughly equal to the number of CPU cores available generally represents a fully but reasonably utilized system, while a value significantly higher than the core count suggests processes are genuinely queuing up, a sign of real strain. On Linux the load average counts processes waiting for CPU **and** processes stuck waiting on disk I/O (uninterruptible sleep), so a high load with low CPU usage usually points to a storage bottleneck.
 
 ```bash
 nproc   # shows how many CPU cores are available, useful context for interpreting the load average numbers above
@@ -72,7 +72,7 @@ cat /var/log/auth.log   # views authentication related events, such as login att
 ```
 
 > [!note] Log file names vary somewhat between distributions
-> While `/var/log` itself is a near universal convention, the exact names of specific log files can differ meaningfully between distribution families. Debian and Ubuntu based systems traditionally use `/var/log/syslog` as their main general log, while Red Hat, Fedora, and CentOS based systems traditionally use `/var/log/messages` for the equivalent role. On modern systemd based systems, the centralized `journalctl` command, covered in [[Linux Systemd & Services]], has increasingly become the more consistent, distribution independent way to access equivalent log information regardless of these older, differing file naming conventions.
+> While `/var/log` itself is a near universal convention, the exact names of specific log files can differ meaningfully between distribution families. Debian and Ubuntu based systems traditionally use `/var/log/syslog` as their main general log (though Debian 12 no longer installs rsyslog by default, so that file may not exist and the journal is the only log), while Red Hat, Fedora, and CentOS based systems traditionally use `/var/log/messages` for the equivalent role. On modern systemd based systems, the centralized `journalctl` command, covered in [[Linux Systemd & Services]], has increasingly become the more consistent, distribution independent way to access equivalent log information regardless of these older, differing file naming conventions.
 
 ## 🥾 Viewing kernel and boot messages: dmesg
 

@@ -117,7 +117,7 @@ automatically filtered too"]
 > [!warning] Things RLS does NOT protect against
 > - Users with **Build permission** on the underlying dataset can create their OWN new reports against it, and RLS still applies correctly there - but users with direct access to the underlying data source (bypassing Power BI entirely) aren't restricted by RLS at all, since it's enforced at the Power BI query layer, not the source database.
 > - RLS restricts ROWS, not columns - use **Object-Level Security (OLS)**, configured via external tools like Tabular Editor, if specific columns/measures also need hiding per role.
-> - RLS doesn't apply to Power BI Desktop's Data View for someone with edit access to the .pbix file itself - it's enforced for VIEWERS of a published report, not for report authors/editors.
+> - RLS doesn't apply to anyone who has the .pbix file open in Desktop, and in the Service it only applies to users with the workspace **Viewer** role (or who get access through an app/share). Workspace **Admins, Members and Contributors** see all data regardless of roles.
 
 ---
 

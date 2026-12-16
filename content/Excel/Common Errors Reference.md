@@ -26,7 +26,7 @@ created: 2026-07-22
 ## Debugging Tools
 
 ### Trace Precedents / Dependents
-**Formulas → Trace Precedents** (`Ctrl+[`) shows which cells feed into the active formula. **Trace Dependents** shows which cells depend on it.
+**Formulas → Trace Precedents** draws arrows from the cells that feed into the active formula (`Ctrl+[` jumps to/selects those cells instead). **Trace Dependents** shows which cells depend on it.
 
 ### Evaluate Formula
 **Formulas → Evaluate Formula** — steps through a formula's calculation piece by piece, useful for nested formulas.

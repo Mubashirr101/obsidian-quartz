@@ -93,8 +93,8 @@ mv oldname.txt newname.txt        # renames a file, since renaming is really jus
 mv -i file.txt destination/         # asks for confirmation before overwriting anything at the destination
 ```
 
-> [!note] Linux has no separate "rename" command
-> Unlike some systems that offer a dedicated rename command, Linux treats renaming as conceptually identical to moving, since both operations are really just updating where a filename points. This is why `mv` is used for both purposes interchangeably.
+> [!note] mv is the standard way to rename
+> Linux treats renaming as conceptually identical to moving, since both operations are really just updating where a filename points, which is why `mv` is used for both. (A separate `rename` utility exists on many distros, but it is for batch-renaming many files with a pattern, and its syntax differs between distributions.)
 
 ## 🗑️ Deleting: rm and rmdir
 

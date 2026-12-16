@@ -37,7 +37,7 @@ The classic, flexible combo — looks up in any direction.
 ```
 
 - `MATCH` finds the **position** of a value: `=MATCH(lookup_value, lookup_array, [match_type])`
-  - `match_type`: `0` = exact, `1` = less than (ascending sorted), `-1` = greater than (descending sorted)
+  - `match_type`: `0` = exact, `1` = largest value ≤ lookup (needs ascending sort; **the default**), `-1` = smallest value ≥ lookup (needs descending sort)
 - `INDEX` returns the value at that position: `=INDEX(array, row_num, [col_num])`
 
 **2D lookup (row + column):**
@@ -79,7 +79,7 @@ Requires sorted ascending data; mostly superseded by XLOOKUP.
 |---|---|---|---|
 | VLOOKUP | Right only | ❌ (approx) | ❌ |
 | HLOOKUP | Down only | ❌ (approx) | ❌ |
-| INDEX+MATCH | Any | ✅ (set manually) | ✅ |
+| INDEX+MATCH | Any | ❌ (pass `0` to MATCH) | ✅ |
 | XLOOKUP | Any | ✅ | ✅ |
 
 ## See Also

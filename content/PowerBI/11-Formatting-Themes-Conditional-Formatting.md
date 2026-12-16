@@ -14,10 +14,9 @@ aliases: [Format pane, report themes, data bars, tooltips]
 ## The Format Pane Structure
 
 ```
-Select a visual > Format pane (paint roller icon) > collapsible sections:
-  General       - visual/canvas size, position, alt text
+Select a visual > Format pane (paint roller icon) > two tabs of collapsible sections:
   Visual         - chart-specific options (axis, legend, data colors, data labels)
-  General          - title, background, border, effects (shadow), tooltips
+  General        - properties (size, position), title, effects (background, border, shadow), tooltips, alt text
 ```
 
 > [!tip] "Format your visual" vs "General"
@@ -108,7 +107,7 @@ General > Effects > Shadow: adds a drop shadow for a "card" look
 ```
 View tab (ribbon) > Show gridlines / Snap to grid    - helps align visuals precisely while designing
 View tab > Page view: Fit to Page / Fit to Width / Actual Size
-File > Options and Settings > Options > Report Settings > Canvas size (default 16:9, 4:3, or custom)
+Click empty canvas > Format pane > Canvas settings > Type: 16:9 (default), 4:3, Letter, Tooltip, or Custom
 ```
 
 ---
@@ -127,7 +126,7 @@ Format pane > General > Alt Text
 ## Consistent Formatting at Scale - Format Painter
 
 ```
-Select a fully-formatted visual > Format tab (ribbon) > Format Painter > click another visual to copy its formatting
+Select a fully-formatted visual > Home tab (ribbon) > Format Painter > click another visual to copy its formatting
 ```
 
 > [!tip] Format Painter saves huge amounts of manual reformatting

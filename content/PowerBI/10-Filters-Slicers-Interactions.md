@@ -122,9 +122,10 @@ unaffected"]
 
 ```
 Visual toolbar icons (appear on hover, top-right of a visual with a hierarchy):
-  ˅ (down arrow)   - drill down one level (e.g. Year -> Quarter)
-  ˄ (up arrow)       - drill up one level
-  ⇊ (double down)      - expand all the way down
+  ↓ (single down arrow)  - turn drill mode on; then click a data point to drill into just that item
+  ↑ (up arrow)           - drill up one level
+  ⇊ (double down arrow)  - go to the next level for ALL data points (e.g. Year -> Quarter)
+  ⑂ (forked arrow)       - expand all down one level (keeps the parent level, e.g. 2024 Q1)
 ```
 
 > [!info] See [[13-Hierarchies-Groups-Drillthrough]] for building hierarchies and full drillthrough page setup.
@@ -137,7 +138,7 @@ Visual toolbar icons (appear on hover, top-right of a visual with a hierarchy):
 A small eraser icon appears on filter cards and slicers once a selection is made - click to clear that specific filter
 ```
 
-Adding a **Button** with action type "Clear all slicers" (via `Insert > Buttons`, formatted with the `Action > Type: Clear` setting once available, or a bookmark reset - see [[12-Bookmarks-Buttons-Navigation]]) gives users a one-click "reset the page" option.
+Adding a **Button** with `Action > Type: Clear all slicers` (via `Insert > Buttons`), or a bookmark that captures the unfiltered state (see [[12-Bookmarks-Buttons-Navigation]]), gives users a one-click "reset the page" option.
 
 ---
 

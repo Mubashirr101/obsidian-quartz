@@ -36,7 +36,7 @@ grep -l "TODO" *.py                           # lists just the FILENAMES that co
 ```
 
 > [!tip] grep accepts full regular expressions
-> Beyond simple literal text, `grep` understands regular expressions, the same pattern matching language covered more fully in the R vault's string manipulation note, letting you search for far more flexible patterns than an exact phrase.
+> Beyond simple literal text, `grep` understands regular expressions, the same pattern matching language used by Python's `re` module and most other tools, letting you search for far more flexible patterns than an exact phrase.
 
 ```bash
 grep -E "^[0-9]{3}-[0-9]{4}$" contacts.txt   # -E enables "extended" regex, needed for things like {n} repetition

@@ -46,7 +46,7 @@ connects directly to an existing Analysis Services / Power BI dataset model"]
 | Mode | Speed | Data freshness | Model size limit | DAX limitations |
 |---|---|---|---|---|
 | **Import** | Fastest (in-memory, compressed) | As of last refresh | Yes (workspace/capacity dependent) | None - full DAX available |
-| **DirectQuery** | Slower (query hits source every interaction) | Always live | No practical limit | Some functions restricted/slower |
+| **DirectQuery** | Slower (query hits source every interaction) | Always live | No model size limit (but each query can return at most ~1 million rows) | Some functions restricted/slower |
 | **Live Connection** | Depends on source | Always live | N/A (reuses existing model) | Can't add new relationships/tables locally |
 
 > [!tip] Default to Import unless there's a specific reason not to
@@ -113,7 +113,7 @@ Home > Refresh          - manually refresh all queries in Power BI Desktop
 | Manual refresh | Desktop | Click Refresh anytime while authoring |
 | Scheduled refresh | Power BI Service | Set a fixed schedule (e.g. daily at 6am) - see [[15-Publishing-Power-BI-Service]] |
 | DirectQuery | Service/Desktop | No "refresh" needed - queries hit the source live every time |
-| Incremental refresh | Service (Premium/Fabric capacity) | Only refresh recent partitions of a large table, not the whole history |
+| Incremental refresh | Service (Pro, PPU, Premium/Fabric) | Only refresh recent partitions of a large table, not the whole history |
 
 > [!info] See [[15-Publishing-Power-BI-Service]] for scheduled refresh setup and gateway requirements for on-premises sources.
 

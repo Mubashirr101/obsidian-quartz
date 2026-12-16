@@ -7,7 +7,7 @@ aliases: [Power BI Desktop UI, Report View, Data View, Model View]
 # Interface Overview
 
 > [!abstract] Definition
-> **Power BI Desktop** is the free authoring tool used to build reports before publishing them to the **Power BI Service**. Its interface is organized around three switchable views on the left-hand vertical bar, plus a ribbon and several docked panes.
+> **Power BI Desktop** is the free authoring tool used to build reports before publishing them to the **Power BI Service**. Its interface is organized around switchable views on the left-hand vertical bar (the three core ones below, plus the newer **DAX query** and **TMDL** views), a ribbon, and several docked panes.
 
 ---
 
@@ -26,7 +26,7 @@ manage relationships"]
 | View | Icon | Purpose |
 |---|---|---|
 | **Report View** | bar chart icon | the main canvas - drag fields onto visuals, design pages, add slicers |
-| **Data View** | table/grid icon | see the actual rows of each loaded table, like a spreadsheet |
+| **Data View** (now called **Table view**) | table/grid icon | see the actual rows of each loaded table, like a spreadsheet |
 | **Model View** | diagram icon | see and edit relationships between tables visually |
 
 > [!tip] Switch views constantly while building
@@ -56,7 +56,7 @@ Home        - Get Data, Transform Data, Refresh, Publish
 Insert      - add visuals, text boxes, shapes, buttons, new pages
 Modeling    - New Measure, New Column, New Table, Manage Relationships, Row-Level Security
 View        - Themes, Page view (fit to page/width/actual size), gridlines, Performance Analyzer
-Optimize    - Performance Analyzer, aggregations
+Optimize    - Pause visuals, optimization presets, Performance Analyzer
 Help        - documentation, what's new
 ```
 
@@ -93,12 +93,11 @@ Shows the currently selected visual's summary stats (e.g. sum of a highlighted d
 ## Keyboard & Mouse Shortcuts
 
 ```
-Ctrl + C / Ctrl + V        copy/paste a visual
+Ctrl + C / Ctrl + V        copy/paste a visual (paste is the quickest way to duplicate one)
 Ctrl + click                multi-select several visuals
-Alt + Shift + arrow keys       nudge a selected visual's position precisely
-Ctrl + G                          group selected visuals together
-F5 (or the Refresh button)          refresh data from the source
-Ctrl + Shift + drag                  duplicate a visual by dragging
+Arrow keys                  nudge a selected visual's position
+Ctrl + G                    group selected visuals together
+Home > Refresh              refresh data from the source (no default keyboard shortcut)
 ```
 
 ---

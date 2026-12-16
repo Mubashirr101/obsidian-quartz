@@ -42,7 +42,7 @@ ping -c 4 google.com        # sends exactly 4 test packets and then stops automa
 ```
 
 > [!tip] ping is often the very first diagnostic step
-> When something network related is not working, `ping` is usually the fastest first check to run, since it immediately tells you whether basic connectivity to a target exists at all. If `ping` fails entirely, the problem is likely fundamental, such as no internet connection or a DNS issue, whereas if `ping` succeeds but a specific application still fails, the problem is more likely with that specific service or a specific port, rather than basic connectivity itself.
+> When something network related is not working, `ping` is usually the fastest first check to run, since it immediately tells you whether basic connectivity to a target exists at all. If `ping` fails entirely, the problem is likely fundamental, such as no internet connection or a DNS issue (though note that many servers and firewalls deliberately block ping/ICMP, so a failed ping to one host does not prove it is down), whereas if `ping` succeeds but a specific application still fails, the problem is more likely with that specific service or a specific port, rather than basic connectivity itself.
 
 ## 🔌 Checking open ports and connections: ss
 

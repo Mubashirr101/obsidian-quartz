@@ -37,14 +37,14 @@ Drag the hierarchy (top level) into a visual's Axis/Category well
 Drill controls appear on hover (top-right of the visual):
 
 ```
-˅  Drill Down       - go one level deeper (e.g. Year -> Quarter)
-˄  Drill Up           - go back up one level
-⇊  Expand All Down       - show every level simultaneously
-🔍 Show Next Level Only     - toggle whether higher levels stay visible while drilled down
+↓  Drill mode toggle      - turn on, then click a data point to drill into just that item
+↑  Drill Up               - go back up one level
+⇊  Go to next level       - move the whole visual down one level (e.g. Year -> Quarter, all years combined)
+⑂  Expand all down one level - show the next level while keeping the parent (e.g. 2024 Q1, 2024 Q2, ...)
 ```
 
-> [!tip] Double-click a specific bar/segment to drill into just that item
-> Rather than drilling the whole visual down a level for every category, double-clicking one specific bar (e.g. just "2025") drills down into only that item's sub-levels, keeping the rest collapsed.
+> [!tip] Drill into just one item
+> Rather than drilling the whole visual down a level for every category, turn on drill mode (↓) and click one specific bar (e.g. just "2025"), or right-click the bar > **Drill down** - only that item's sub-levels are shown.
 
 ---
 
@@ -98,8 +98,8 @@ filtered to the SELECTED customer/region"]
 
 ```
 1. Create a new report page (e.g. "Customer Detail")
-2. Visualizations pane > Format > Page Information > Page Type: Drillthrough
-3. Drag the field to drill on (e.g. Customer[CustomerName]) into the "Drillthrough" well
+2. With the page selected (no visual), go to the Visualizations pane > Build > "Drill through" section
+3. Drag the field to drill on (e.g. Customer[CustomerName]) into the "Add drill-through fields here" well
 4. Build detail visuals on this page as normal - they'll respect the drillthrough filter automatically
 5. A "Back" button is added automatically (can be styled/repositioned)
 ```

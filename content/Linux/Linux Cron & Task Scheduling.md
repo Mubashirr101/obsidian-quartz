@@ -41,7 +41,7 @@ Each line in a crontab follows a specific five field pattern, describing exactly
 ```
 * * * * * command_to_run
 │ │ │ │ │
-│ │ │ │ └── day of week (0 - 6, where 0 is Sunday)
+│ │ │ │ └── day of week (0 - 6, where 0 is Sunday; 7 is also Sunday)
 │ │ │ └──── month (1 - 12)
 │ │ └────── day of month (1 - 31)
 │ └──────── hour (0 - 23)

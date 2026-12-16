@@ -129,7 +129,7 @@ umask 027       # sets a new, typically stricter, umask value
 ```
 
 > [!tip] Why umask feels backward at first
-> A umask of `022` might look like it is granting permission `022` when you first glance at it, but it is actually doing the opposite, it is subtracting those bits from the maximum default (usually 666 for files and 777 for directories). A umask of `022` on a new file typically results in permissions of `644`, since the `022` gets subtracted away from group and others' write permission. This subtractive logic is genuinely one of the more confusing corners of Linux permissions, so it is worth just remembering the common defaults rather than mentally recalculating the subtraction every time.
+> A umask of `022` might look like it is granting permission `022` when you first glance at it, but it is actually doing the opposite, it is subtracting those bits from the maximum default (usually 666 for files and 777 for directories). A umask of `022` on a new file typically results in permissions of `644`, since the `022` gets subtracted away from group and others' write permission. (Strictly it is a bit *mask*, not arithmetic: a umask of `033` on a `666` file gives `644`, not `633`, because bits that are already off stay off.) This subtractive logic is genuinely one of the more confusing corners of Linux permissions, so it is worth just remembering the common defaults rather than mentally recalculating the subtraction every time.
 
 ## 🔗 Where to go next
 

@@ -150,11 +150,12 @@ Share button on a report:
 ## Version History & .pbix Management
 
 ```
-Workspace > report > "..." > Version History      - restore a previous published version if needed
+OneDrive / SharePoint version history   - restore an earlier copy of a .pbix kept there
+File > Save as > Power BI Project (.pbip) - saves the report/model as text files that diff cleanly in git
 ```
 
-> [!tip] Keep source .pbix files in a proper version control location too
-> Power BI Service version history is convenient but limited - many teams also store the actual `.pbix` files in SharePoint/OneDrive/git-based storage (via tools like `pbi-tools` for git-friendly diffing) for more robust backup and collaboration history.
+> [!tip] Keep source files under real version control
+> Republishing overwrites the report and semantic model in the Service, so don't treat the Service as your backup. Keep the `.pbix` in OneDrive/SharePoint (which keeps versions) or save as a `.pbip` project and commit it to git (Fabric workspaces can also sync to git directly).
 
 ---
 

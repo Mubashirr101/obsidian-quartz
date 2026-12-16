@@ -41,6 +41,7 @@ status: evergreen
 ## 0. Quick git setup
 	
 	
+	git init
 	git remote add origin https://github.com/username/reponame
 	git branch -M main
 	git add .
@@ -106,14 +107,15 @@ git config --global core.editor "vim"                 # or "code --wait" for VS 
 git config --global pull.rebase false                    # merge (safe default) instead of rebase on pull
 git config --global credential.helper cache                # remember credentials temporarily
 git config --global color.ui auto                             # colored output
-git config --global core.autocrlf input                         # Linux/Mac line-ending handling
-git config --global core.autocrlf true                            # Windows line-ending handling
+# line endings - pick ONE of these two depending on your OS:
+git config --global core.autocrlf input                         # Linux/Mac
+git config --global core.autocrlf true                            # Windows
 ```
 
 ### Viewing configuration
 
 ```bash
-git config --list                  # everything currently set, with source
+git config --list --show-origin    # everything currently set, with the file it came from
 git config --global --list           # just global settings
 git config user.name                   # a single value
 ```
@@ -443,7 +445,7 @@ Temporarily shelve uncommitted changes without committing them, e.g. to switch b
 ```bash
 git stash                            # stash all uncommitted changes
 git stash -u                           # also stash untracked files
-git stash save "WIP: login form"         # stash with a descriptive message
+git stash push -m "WIP: login form"      # stash with a descriptive message (old form: git stash save "...")
 
 git stash list                             # see all stashes
 git stash apply                              # re-apply the most recent stash, KEEP it in the stash list
@@ -572,7 +574,7 @@ git blame file.txt                                     # who last changed each l
 ### Comparing changes
 
 ```bash
-git diff                          # unstaged changes vs the last commit
+git diff                          # unstaged changes (working directory vs staging area)
 git diff --staged                   # staged changes vs the last commit
 git diff main feature/login           # differences between two branches
 git diff HEAD~3 HEAD                    # differences over the last 3 commits

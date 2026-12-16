@@ -19,6 +19,8 @@ status: evergreen
 | RLS | Row Level Security — Postgres-native per-row access control |
 | API keys | `anon` key (public, safe client-side w/ RLS), `service_role` key (admin, server-only, bypasses RLS) |
 
+> [!note] Newer projects also offer `publishable` (`sb_publishable_...`) and `secret` (`sb_secret_...`) keys, which play the same roles as `anon` and `service_role`.
+
 > [!warning] Never expose the `service_role` key client-side. It bypasses RLS entirely — full admin access. `anon` key is the only one meant for browser/mobile code.
 
 ## 📦 Setup
@@ -45,7 +47,8 @@ supabase = create_client(SUPABASE_URL, SUPABASE_ANON_KEY)
 ## 🖥️ CLI
 
 ```bash
-npm install -g supabase          # install CLI
+npx supabase --help             # run the CLI via npx (or: npm i -D supabase, brew install supabase/tap/supabase)
+                                 # global `npm install -g supabase` is NOT supported
 supabase login                      # authenticate
 supabase init                          # scaffold a local project (creates supabase/ folder)
 supabase start                            # spin up local Supabase stack (Docker) — DB, Auth, Storage, Studio
@@ -85,7 +88,7 @@ supabase db push
 
 ## 🔐 Row Level Security (RLS)
 
-RLS is OFF by default when you enable it, meaning **no access at all** until policies are added.
+Tables created with SQL start with RLS **off** (tables made in the dashboard's Table Editor have it on). Once RLS is enabled, a table with **no policies** denies all access through the API until you add policies.
 
 ```sql
 alter table todos enable row level security;
@@ -304,13 +307,14 @@ create trigger on_auth_user_created
 ## ⚡ Quick setup example
 
 ```bash
-npm install -g supabase
-supabase init
-supabase start                       # local stack up, prints local URL + anon key
+npx supabase init
+npx supabase start                   # local stack up, prints local URL + anon key
 
-supabase migration new create_todos
-# write the SQL, then:
-supabase db push
+npx supabase migration new create_todos
+# write the SQL, then apply it to the LOCAL database:
+npx supabase migration up            # (or `supabase db reset` to rebuild from all migrations)
+# later, after `supabase link`, push to the remote project with:
+npx supabase db push
 
 npm install @supabase/supabase-js
 ```

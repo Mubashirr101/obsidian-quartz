@@ -61,10 +61,10 @@ Power Query's formula language, visible via **Advanced Editor**. Example:
 ```
 let
     Source = Excel.CurrentWorkbook(){[Name="RawData"]}[Content],
-    Filtered = Table.SelectRows(Source, each [Amount] > 0),
-    Renamed = Table.RenameColumns(Filtered, {{"Amt", "Amount"}})
+    Renamed = Table.RenameColumns(Source, {{"Amt", "Amount"}}),
+    Filtered = Table.SelectRows(Renamed, each [Amount] > 0)
 in
-    Renamed
+    Filtered
 ```
 
 ## Loading Results

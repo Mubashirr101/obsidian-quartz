@@ -24,7 +24,7 @@ created: 2026-07-22
 |---|---|
 | `rate` | Interest rate **per period** (annual rate ÷ periods/year) |
 | `nper` | Total number of payment periods |
-| `pv` | Present value (loan amount, usually negative if it's what you owe) |
+| `pv` | Present value (loan amount). A loan you receive is an inflow (positive), which makes `PMT` negative; enter it as negative to get a positive payment |
 | `fv` | Future value (default 0) |
 | `type` | `0` = payment at end of period (default), `1` = start of period |
 
@@ -57,9 +57,10 @@ created: 2026-07-22
 =SYD(cost, salvage, life, per)             → sum-of-years digits
 ```
 
-## CAGR (manual formula — no built-in function)
+## CAGR
 ```
 =(Ending_Value/Beginning_Value)^(1/Years)-1
+=RRI(Years, Beginning_Value, Ending_Value)    → built-in equivalent (Excel 2013+)
 ```
 
 ## Quick Reference Table

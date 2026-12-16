@@ -11,15 +11,19 @@ aliases: [circular dependency, blank values, filter context traps]
 
 ---
 
-## Calculated Column Using a Measure (or Vice Versa, Wrong Way)
+## Measures Inside Calculated Columns
 
 ```dax
--- Calculated column trying to use filter-context logic - doesn't behave as expected
-Column Result = CALCULATE([Total Sales])    -- inside a calculated column, this just repeats the row's own values oddly
+-- In the Customers table: works well - context transition turns the current row into a filter
+Customer Sales = [Total Sales]                -- that customer's total sales
+
+-- In the Sales (fact) table: often surprising
+Row Sales = [Total Sales]                     -- filters on EVERY column of the row, so duplicate rows get summed together
+Row Amount Raw = SUM(Sales[Amount])           -- no context transition: grand total repeated on every row
 ```
 
 > [!warning] Calculated columns have ROW context, not filter context
-> A calculated column can reference `[Total Sales]` (a measure), but since a column has no filter context of its own, the result is often not what's intended - especially confusing because it doesn't error, it just quietly computes something different than expected. See [[05-DAX-Fundamentals]] for the row vs filter context distinction.
+> A raw aggregation like `SUM(...)` in a calculated column ignores the row and returns the same total everywhere. A measure reference (or `CALCULATE`) converts the row into a filter (context transition) - great in a dimension table with a unique key, but in a fact table it filters by all columns at once, can merge identical rows, and is slow on large tables. It doesn't error, it just quietly computes something different than expected. See [[05-DAX-Fundamentals]] and [[07-DAX-Time-Intelligence-Context]].
 
 ---
 
@@ -53,7 +57,7 @@ Wrong Margin % = AVERAGE(Sales[RowLevelMarginPercent])    -- averages the RATIOS
 ## Blank/Missing Rows Due to Relationship Direction
 
 > [!warning] Data "disappears" after adding a relationship
-> If a fact table doesn't have a matching row in a dimension table (e.g. a sale with a `CustomerID` not present in the `Customers` table), that row can silently vanish from visuals filtered/grouped by anything from the `Customers` side. Check `Model View` for orphaned foreign keys, and consider whether the relationship should be Left-Outer-like (most fact-to-dimension relationships default to including unmatched rows as a blank category, but verify with `View As`/testing).
+> If a fact table has rows with no match in a dimension table (e.g. a sale with a `CustomerID` not present in the `Customers` table), Power BI groups them under a **(Blank)** member when you slice by `Customers` fields. They vanish as soon as a slicer/filter on the `Customers` side excludes (Blank), and functions like `VALUES` include that blank row while `DISTINCT` does not. Find orphaned keys (e.g. a `Customers` table visual showing a (Blank) row) and fix them at the source or add an "Unknown" customer row.
 
 ---
 
@@ -103,7 +107,7 @@ Customer Region = RELATED(Customers[Region])
 ## Visual Shows "Too many values" / "Can't display this visual"
 
 > [!info] Most visuals have a data point limit
-> Charts silently truncate or refuse to render beyond a certain number of category values (varies by visual type, often around 10,000-30,000 points). Reduce cardinality on the axis field, apply a Top N filter, or switch to a table/matrix which handles larger row counts more gracefully.
+> Each visual type has a data-reduction limit (from a few thousand to tens of thousands of points, depending on the visual) beyond which it samples the data or shows a warning icon. Reduce cardinality on the axis field, apply a Top N filter, or switch to a table/matrix which pages through larger row counts more gracefully.
 
 ---
 

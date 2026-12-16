@@ -20,14 +20,14 @@ created: 2026-07-22
 
 > [!tip] Prefer IFS or lookup tables over deeply nested IFs — they're easier to read and debug.
 
-## IFS (Excel 2016+/365)
+## IFS (Excel 2019+/365)
 Evaluates multiple conditions in order, returns for the first TRUE.
 ```
 =IFS(A1>90,"A", A1>75,"B", A1>60,"C", TRUE,"D")
 ```
 `TRUE` as the final condition acts as a catch-all/default.
 
-## SWITCH
+## SWITCH (Excel 2019+/365)
 Matches an expression against a list of values.
 ```
 =SWITCH(A1, "Mon","Monday", "Tue","Tuesday", "Unknown Day")

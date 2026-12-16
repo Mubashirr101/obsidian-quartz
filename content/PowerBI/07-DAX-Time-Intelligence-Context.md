@@ -94,24 +94,31 @@ Sales Last Year = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Date'[Date]))
 ## Context Transition (`CALCULATE` Inside Row Context)
 
 ```dax
--- Inside a calculated column or an iterator (SUMX, etc.), wrapping a measure in CALCULATE
--- converts the current ROW context into an equivalent FILTER context - this is "context transition"
+-- Inside a calculated column or an iterator (SUMX, etc.), CALCULATE converts the
+-- current ROW context into an equivalent FILTER context - this is "context transition"
 Customer Lifetime Value =
 SUMX(
     Customers,
-    CALCULATE([Total Sales])    -- CALCULATE here transitions Customers' row context into a filter on CustomerID
+    CALCULATE(SUM(Sales[Amount]))    -- row context on Customers becomes a filter on that customer
 )
+
+-- Referencing a MEASURE does the same thing automatically: every measure reference
+-- is wrapped in an implicit CALCULATE, so this gives the same per-customer result
+Customer Lifetime Value 2 = SUMX(Customers, [Total Sales])
 ```
 
 > [!info] Why this matters
-> Without `CALCULATE`, a measure referenced inside a row-context iterator like `SUMX` would ignore the current row entirely and just return the grand total for every row. Wrapping it in `CALCULATE` (even with no explicit filter arguments) forces DAX to convert "this row's values" into an equivalent filter, so the measure correctly computes per-customer instead.
+> A raw aggregation like `SUM(Sales[Amount])` inside an iterator ignores the current row and returns the same overall total for every row, because row context does not filter anything by itself. Wrapping it in `CALCULATE` (even with no filter arguments) converts "this row's values" into a filter, so it computes per customer. Measure references get this for free, which is why `[Total Sales]` works inside `SUMX` but `SUM(Sales[Amount])` alone does not.
 
 ---
 
 ## `CALCULATETABLE` - Same Idea, Returns a Table
 
 ```dax
-Top Customers 2025 = CALCULATETABLE(Customers, 'Date'[Year] = 2025, [Total Sales] > 10000)
+Top Customers 2025 = CALCULATETABLE(
+    FILTER(Customers, [Total Sales] > 10000),   -- measures can't go in a plain boolean filter argument; use FILTER
+    'Date'[Year] = 2025
+)
 ```
 
 Functionally identical to `CALCULATE`, but returns a filtered TABLE rather than a scalar value - used as an input to other table functions, or as a visual's data source via a calculated table.

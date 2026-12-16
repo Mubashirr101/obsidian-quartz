@@ -279,7 +279,7 @@ conda remove --name myenv --all       # delete an environment entirely
 
 ```bash
 conda env export > environment.yml                        # full snapshot, includes exact builds (platform-specific)
-conda env export --from-history > environment.yml            # cleaner - only packages YOU explicitly installed
+conda env export --from-history > environment.yml            # cleaner - only packages YOU explicitly installed with conda (pip-installed ones are left out)
 conda env create -f environment.yml                             # recreate elsewhere
 ```
 
@@ -329,7 +329,7 @@ poetry remove pandas
 
 ```bash
 poetry install                 # installs all dependencies AND creates/uses a virtual environment automatically
-poetry install --no-dev           # skip dev-only dependencies
+poetry install --without dev      # skip dev-only dependencies (old Poetry <1.2 used --no-dev)
 ```
 
 ### Running Commands Inside the Environment
@@ -337,7 +337,8 @@ poetry install --no-dev           # skip dev-only dependencies
 ```bash
 poetry run python script.py
 poetry run pytest
-poetry shell                     # activate the environment directly into your current shell
+eval $(poetry env activate)      # activate the environment in your current shell (Poetry 2.x)
+poetry shell                     # Poetry 1.x only; in 2.x it needs the poetry-plugin-shell plugin
 ```
 
 ### The Lockfile
@@ -571,7 +572,7 @@ poetry init
 poetry add pandas
 poetry install
 poetry run python script.py
-poetry shell
+eval $(poetry env activate)      # (poetry shell in Poetry 1.x)
 poetry update
 
 # Jupyter kernel registration
@@ -611,7 +612,7 @@ python -c "import sys; print(sys.path)"    # see where Python is actually lookin
 ### Conda environment creation extremely slow
 
 > [!tip] Use the `libmamba` solver
-> Since conda 23.10, a much faster dependency solver is available:
+> Since conda 23.10 the much faster `libmamba` solver is the default. On an older conda, switch to it with:
 > ```bash
 > conda install -n base conda-libmamba-solver
 > conda config --set solver libmamba

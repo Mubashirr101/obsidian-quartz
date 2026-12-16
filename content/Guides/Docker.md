@@ -121,22 +121,33 @@ docker attach web                  # attach to main process (risky, see below)
 ## 📝 Dockerfile instructions
 
 ```dockerfile
-FROM node:20-alpine        # base image, always first
-WORKDIR /app                  # sets cwd for everything after
+# base image, always first
+FROM node:20-alpine
+# sets cwd for everything after
+WORKDIR /app
 
-COPY package*.json ./            # copy deps first (cache layer)
-RUN npm install                      # install deps
-COPY . .                                 # copy rest of app (changes often)
+# copy deps first (cache layer), install, then copy the rest of the app (changes often)
+COPY package*.json ./
+RUN npm install
+COPY . .
 
-ENV NODE_ENV=production                     # persists into runtime
-ARG APP_VERSION=1.0                            # build time only, not in final container
-EXPOSE 3000                                       # documentation only, doesn't publish port
-USER node                                            # drop to non root user
-LABEL maintainer="amit@example.com"                     # metadata
+# ENV persists into runtime; ARG is build time only, not in the final container
+ENV NODE_ENV=production
+ARG APP_VERSION=1.0
+# documentation only, doesn't publish the port
+EXPOSE 3000
+# drop to non root user
+USER node
+LABEL maintainer="amit@example.com"
 
-CMD ["node", "server.js"]           # default command (overridable at runtime)
-ENTRYPOINT ["node", "server.js"]       # fixed command (hard to override)
+# ENTRYPOINT = fixed executable, CMD = default arguments (overridable at runtime)
+# together these run: node server.js
+ENTRYPOINT ["node"]
+CMD ["server.js"]
 ```
+
+> [!warning] Dockerfile comments must be on their own line
+> A `#` only starts a comment at the beginning of a line. `WORKDIR /app  # note` passes `#` and `note` as extra arguments to the instruction.
 
 | Instruction | Purpose |
 |---|---|
@@ -146,7 +157,7 @@ ENTRYPOINT ["node", "server.js"]       # fixed command (hard to override)
 | `ADD` | Like COPY, but also handles URLs + auto extracts archives |
 | `RUN` | Execute command at build time (bakes into layer) |
 | `CMD` | Default runtime command, overridable |
-| `ENTRYPOINT` | Fixed runtime command, hard to override |
+| `ENTRYPOINT` | Fixed runtime command (override only with `docker run --entrypoint`); `CMD` is appended to it as arguments |
 | `ENV` | Env variable, persists to runtime |
 | `ARG` | Build time only variable |
 | `EXPOSE` | Documents a port (does NOT publish it) |
@@ -237,8 +248,7 @@ docker run --mount type=bind,source=/home/amit/project,target=/app myapp
 ## 🧩 Docker Compose
 
 ```yaml
-version: "3.9"
-
+# (older files start with `version: "3.9"`; current Compose ignores that key)
 services:
   web:
     build: .
@@ -303,7 +313,7 @@ docker run --restart unless-stopped myapp               # like always, but respe
 
 ```bash
 docker system df                           # disk usage summary
-docker system prune                           # remove stopped containers, unused networks, dangling images
+docker system prune                           # remove stopped containers, unused networks, dangling images, build cache
 docker system prune -a                           # ALSO remove all unused images
 docker system prune -a --volumes                    # ALSO remove unused volumes
 ```
@@ -331,7 +341,7 @@ docker system prune -a --volumes                    # ALSO remove unused volumes
 | Container exits immediately | Check `docker logs <container>`, main process likely crashed/finished |
 | "Cannot connect to Docker daemon" | Daemon not running, or user lacks permission (`sudo usermod -aG docker $USER`, relog) |
 | Code changes not showing up | If using `COPY` (no bind mount), rebuild image. If bind mount, check the mounted path |
-| Build failed partway | `docker run -it <last-good-layer-id> bash` to inspect state before the failure |
+| Build failed partway | Build with `--progress=plain` to see full output; temporarily cut the Dockerfile at the failing step and `docker run -it` the result. (The old trick of running the last intermediate layer ID only works with the legacy builder, not BuildKit) |
 
 ## ⚡ Quick setup example
 

@@ -53,7 +53,7 @@ tar -xzvf archive.tar.gz                  # extracts a gzip compressed archive (
 ```
 
 > [!note] Why the z flag matters so much
-> The single added `-z` flag is what actually tells `tar` to pass the data through gzip compression on the way in or out. Forgetting it when extracting a `.tar.gz` file will typically cause an error, since `tar` will try to read the still-compressed binary data as if it were an ordinary, uncompressed archive, and fail to make sense of it.
+> The single added `-z` flag is what tells `tar` to pass the data through gzip compression on the way in or out. When **creating** an archive it is required, otherwise the `.tar.gz` you produce is not actually compressed. When **extracting**, modern GNU tar detects the compression automatically, so `tar -xf archive.tar.gz` works too; older or non-GNU tars (e.g. some BSD/BusyBox versions) may still need the `-z`.
 
 ### Other common compression flags for tar
 

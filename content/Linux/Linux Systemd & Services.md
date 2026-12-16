@@ -45,7 +45,7 @@ sudo systemctl is-enabled nginx      # checks whether a service is currently set
 ```
 
 > [!warning] enable and start are two genuinely separate actions
-> A very common point of confusion for newcomers is assuming that `enable` also immediately starts the service, or that `start` also configures it to launch automatically at the next boot. Neither assumption is correct. `enable` only configures future automatic startup behavior, without affecting whether the service is running right now, and `start` only affects whether it is running right now, without changing anything about future boots. It is extremely common, and usually correct, to run both `enable` and `start` together when setting up a new service you want running both immediately and permanently going forward.
+> A very common point of confusion for newcomers is assuming that `enable` also immediately starts the service, or that `start` also configures it to launch automatically at the next boot. Neither assumption is correct. `enable` only configures future automatic startup behavior, without affecting whether the service is running right now, and `start` only affects whether it is running right now, without changing anything about future boots. It is extremely common, and usually correct, to run both `enable` and `start` together when setting up a new service you want running both immediately and permanently going forward, and `sudo systemctl enable --now nginx` does both in one command.
 
 ## 📋 Listing services
 
