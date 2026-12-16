@@ -104,7 +104,7 @@ if (uniqueNumbers.count(5) > 0) {
 
 ## 📚 std::stack and std::queue
 
-`std::stack` and `std::queue` are what are formally called "container adapters," meaning they do not actually implement their own genuinely new, independent underlying storage mechanism at all, but instead restrict and adapt the interface of an already existing container, such as a `vector` or `list`, to enforce one single, specific, deliberate access pattern.
+`std::stack` and `std::queue` are what are formally called "container adapters," meaning they do not actually implement their own genuinely new, independent underlying storage mechanism at all, but instead restrict and adapt the interface of an already existing container, a `std::deque` by default (a `vector` or `list` can be chosen instead where it fits), to enforce one single, specific, deliberate access pattern.
 
 ```cpp
 #include <stack>

@@ -140,7 +140,7 @@ public:
 int main() {
     // Shape s;   // COMPILE ERROR, Shape is abstract, genuinely cannot be instantiated directly at all
     Circle c(5);
-    std::cout << c.area() << std::endl;   // 78.53975
+    std::cout << c.area() << std::endl;   // prints 78.5397 (78.53975, shown to cout's default 6 significant digits)
     return 0;
 }
 ```

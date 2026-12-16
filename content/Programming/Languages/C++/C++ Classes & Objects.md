@@ -42,7 +42,7 @@ C++ lets you explicitly control which parts of a class are accessible from outsi
 ```cpp
 class BankAccount {
 private:
-    double balance;   // NOT accessible directly from outside the class
+    double balance = 0;   // NOT accessible directly from outside the class
 
 public:
     void deposit(double amount) {
@@ -150,7 +150,7 @@ int main() {
 ```
 
 > [!note] Why static members need a separate definition outside the class
-> Simply declaring a `static` member inside the class only tells the compiler that such a shared variable will genuinely exist somewhere; it does not yet actually allocate any real storage space for it. A separate definition line outside the class, such as `int Student::totalStudents = 0;`, is required specifically to actually create the genuine, single, shared storage that every single instance of the class will then collectively share and refer to together.
+> Simply declaring a `static` member inside the class only tells the compiler that such a shared variable will genuinely exist somewhere; it does not yet actually allocate any real storage space for it. A separate definition line outside the class, such as `int Student::totalStudents = 0;`, is required specifically to actually create the genuine, single, shared storage that every single instance of the class will then collectively share and refer to together. Since C++17 you can skip that separate line by declaring the member `inline static int totalStudents = 0;` directly inside the class.
 
 ## 🔗 Where to go next
 

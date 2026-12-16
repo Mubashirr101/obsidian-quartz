@@ -9,7 +9,7 @@ status: evergreen
 
 ## 🧠 What this note covers
 
-Exception handling is C++'s built in mechanism for responding to genuinely unexpected, exceptional situations that arise during a program's execution, such as attempting to divide by zero or accessing an invalid, out of bounds array index. This note covers the `try`, `catch`, and `throw` keywords, the standard library's own built in exception hierarchy, and a few genuinely important cautions around when exceptions are, and are not, the right, appropriate tool for the job.
+Exception handling is C++'s built in mechanism for responding to genuinely unexpected, exceptional situations that arise during a program's execution, such as a file that fails to open, invalid input, or a `.at()` call with an out of bounds index. Note that the low level errors themselves, integer division by zero or an out of bounds `[]` access, do NOT throw anything in C++, they are undefined behavior, which is why the example below checks for zero and throws explicitly. This note covers the `try`, `catch`, and `throw` keywords, the standard library's own built in exception hierarchy, and a few genuinely important cautions around when exceptions are, and are not, the right, appropriate tool for the job.
 
 ## 🎣 try, catch, and throw
 

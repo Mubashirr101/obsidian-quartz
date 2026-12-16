@@ -76,7 +76,7 @@ int main() {
 ```
 
 > [!note] Why the type must always be explicitly specified for a class template
-> Unlike function templates, where the compiler can very often confidently infer the intended type directly from the actual function arguments you provide, a class template genuinely requires you to explicitly state the specific type you want, using angle brackets, such as `Box<int>`, at the exact moment you actually declare a new object of that type. This is precisely, exactly the same fundamental underlying syntax you have already been using constantly throughout this folder whenever declaring a `std::vector<int>` or `std::string`, both of which are themselves, under the hood, genuinely just ordinary class templates provided directly by the standard library.
+> Before C++17, unlike function templates, where the compiler can very often confidently infer the intended type directly from the actual function arguments you provide, a class template required you to explicitly state the specific type you want, using angle brackets, such as `Box<int>`, at the exact moment you actually declare a new object of that type. Since C++17, "class template argument deduction" (CTAD) lets the compiler infer it from the constructor arguments too, so `Box b(42);` or `std::vector v{1, 2, 3};` also work, though spelling the type out remains common and clear. This is precisely, exactly the same fundamental underlying syntax you have already been using constantly throughout this folder whenever declaring a `std::vector<int>` or a `std::string` (itself just a shorthand name for the class template instance `std::basic_string<char>`), both provided directly by the standard library.
 
 ## 🧮 Templates with multiple type parameters
 

@@ -26,7 +26,7 @@ std::cout << *ptr << std::endl;   // 25, dereferenced exactly like a raw pointer
 ```
 
 > [!tip] Always prefer std::make_unique over a raw new call
-> `std::make_unique<int>(25)` is the strongly preferred, modern way to actually create a `unique_ptr`, rather than writing `std::unique_ptr<int> ptr(new int(25))` directly. Beyond being noticeably more concise, `make_unique` also offers a genuine safety benefit in certain more complex expressions involving multiple allocations, entirely avoiding a specific, subtle category of memory leak that can otherwise occur if an exception happens to be thrown at just the wrong, unlucky moment during construction.
+> `std::make_unique<int>(25)` (added in C++14) is the strongly preferred, modern way to actually create a `unique_ptr`, rather than writing `std::unique_ptr<int> ptr(new int(25))` directly. Beyond being noticeably more concise, `make_unique` also offers a genuine safety benefit in certain more complex expressions involving multiple allocations, entirely avoiding a specific, subtle category of memory leak that can otherwise occur if an exception happens to be thrown at just the wrong, unlucky moment during construction.
 
 ### unique_ptr genuinely cannot be copied
 

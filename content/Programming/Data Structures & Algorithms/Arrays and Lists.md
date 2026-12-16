@@ -109,7 +109,7 @@ def has_duplicate(arr):
         seen.add(x)
     return False     # O(n) time, O(n) space using a set
 
-def has_duplicate_no_extra_space(arr):        # if values fit index range and mutation is OK
+def has_duplicate_oneliner(arr):        # shorter, but always builds the full set (no early exit)
     return len(arr) != len(set(arr))            # O(n) time, still O(n) space internally
 ```
 

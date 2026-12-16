@@ -157,7 +157,7 @@ public:
 ```
 
 > [!note] Why these three genuinely tend to travel together
-> This guideline, widely known simply as the "Rule of Three," exists because needing to write a custom destructor at all is usually itself a strong, reliable signal that your class is directly managing some resource, such as raw allocated memory, that requires genuinely careful, deliberate handling. That exact same resource almost always also needs careful, deliberate handling during both copying and destructor cleanup, which is precisely why all three tend to naturally need custom implementations together, as a genuinely related, coordinated group. Modern C++11 and later code often extends this into the "Rule of Five," additionally including the move constructor and move assignment operator, both covered fully in [[C++ Lambda Expressions & Move Semantics]].
+> This guideline, widely known simply as the "Rule of Three," exists because needing to write a custom destructor at all is usually itself a strong, reliable signal that your class is directly managing some resource, such as raw allocated memory, that requires genuinely careful, deliberate handling. That exact same resource almost always also needs careful, deliberate handling during both copy construction and copy assignment, which is precisely why all three tend to naturally need custom implementations together, as a genuinely related, coordinated group. Modern C++11 and later code often extends this into the "Rule of Five," additionally including the move constructor and move assignment operator, both covered fully in [[C++ Lambda Expressions & Move Semantics]].
 
 ## 🔗 Where to go next
 

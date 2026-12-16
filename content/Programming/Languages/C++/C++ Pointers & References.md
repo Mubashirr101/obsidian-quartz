@@ -53,8 +53,8 @@ if (ptr == nullptr) {
 }
 ```
 
-> [!warning] Dereferencing a null pointer causes an immediate crash
-> Attempting to dereference a null pointer, meaning trying to access `*ptr` while `ptr` is currently `nullptr`, is one of the single most common causes of a program crashing outright, since there is genuinely nothing valid at that address to actually read or write. It is a very strong and important habit to explicitly check whether a pointer is `nullptr` before ever dereferencing it, particularly whenever there is any real possibility it might not have been properly assigned a valid, meaningful address yet.
+> [!warning] Dereferencing a null pointer is undefined behavior, usually an immediate crash
+> Attempting to dereference a null pointer, meaning trying to access `*ptr` while `ptr` is currently `nullptr`, is undefined behavior and one of the single most common causes of a program crashing outright, since there is genuinely nothing valid at that address to actually read or write. It is a very strong and important habit to explicitly check whether a pointer is `nullptr` before ever dereferencing it, particularly whenever there is any real possibility it might not have been properly assigned a valid, meaningful address yet.
 
 > [!note] nullptr versus the older NULL macro
 > Older C and C++ code frequently uses `NULL` instead of `nullptr` for this exact same purpose. `nullptr`, introduced specifically in C++11, is the modern, genuinely type safe replacement, and is now the strongly recommended choice in new code, since `NULL` is really just a plain integer `0` in disguise underneath, which can occasionally cause genuine ambiguity in certain overload resolution situations covered in [[C++ Functions]], a problem `nullptr` was specifically designed to eliminate entirely.

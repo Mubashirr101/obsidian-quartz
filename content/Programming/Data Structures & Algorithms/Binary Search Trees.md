@@ -131,7 +131,7 @@ for val in [1, 2, 3, 4, 5]:      # already sorted input!
 ```
 
 > [!tip] Self-balancing variants
-> Real-world systems use self-balancing BSTs (AVL trees, Red-Black trees) that automatically rebalance on insert/delete to guarantee O(log n) height regardless of insertion order. Python doesn't include one in the standard library; `sortedcontainers` (third-party) provides `SortedList`/`SortedDict` backed by balanced structures for practical use.
+> Real-world systems use self-balancing BSTs (AVL trees, Red-Black trees) that automatically rebalance on insert/delete to guarantee O(log n) height regardless of insertion order. Python doesn't include one in the standard library; `sortedcontainers` (third-party) provides `SortedList`/`SortedDict` (built on a list of sorted sub-lists rather than a tree) with fast O(log n)-style operations for practical use.
 
 ## BST vs Hash Table
 

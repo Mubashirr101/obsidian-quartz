@@ -24,7 +24,7 @@ def two_sum_sorted(arr, target):
             right -= 1            # need a smaller sum, move right pointer down
     return []
 
-two_sum_sorted([1, 3, 5, 7, 9, 11], 12)     # [1, 4] -> 3 + 9 = 12
+two_sum_sorted([1, 3, 5, 7, 9, 11], 12)     # [0, 5] -> 1 + 11 = 12 (first pair found from the outside in)
 ```
 
 ```python

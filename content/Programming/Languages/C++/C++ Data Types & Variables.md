@@ -116,7 +116,7 @@ int truncated = price;                    // ALSO implicit, but potentially loss
 ```
 
 > [!note] Widening conversions are safe, narrowing conversions can silently lose data
-> Converting from a smaller, less precise type into a larger, more precise one, such as an `int` into a `double`, is called "widening," and always happens safely with no genuine risk of losing information. Converting the other direction, from a larger or more precise type down into a smaller or less precise one, such as a `double` into an `int`, is called "narrowing," and can genuinely and silently lose information, here simply discarding the entire decimal portion of the number without any warning at all under the traditional assignment syntax.
+> Converting from a smaller, less precise type into a larger, more precise one, such as an `int` into a `double`, is called "widening," and happens safely with no genuine risk of losing information (one caveat: very large 64 bit integers can lose precision when converted to a `double`, since a `double` only holds about 15-16 significant digits). Converting the other direction, from a larger or more precise type down into a smaller or less precise one, such as a `double` into an `int`, is called "narrowing," and can genuinely and silently lose information, here simply discarding the entire decimal portion of the number without any warning at all under the traditional assignment syntax.
 
 ## 🧮 Constants: values that cannot change
 

@@ -70,7 +70,7 @@ best = float("inf")     # or float("-inf") for maximum-tracking
 
 ## Complexity Quick Reference
 
-| Complexity | Rough input size it can handle in ~1 second |
+| Complexity | Rough input size it can handle in ~1 second (C++-speed; pure Python is roughly 10-100x slower) |
 |---|---|
 | O(log n) | Any size, essentially instant |
 | O(n) | Up to ~10⁸ |

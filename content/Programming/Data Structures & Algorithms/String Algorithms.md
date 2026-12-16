@@ -45,10 +45,10 @@ def is_anagram_fast(s1, s2):
 ## Substring Search
 
 ```python
-"needle" in "haystack with needle inside"     # O(n*m) worst case, built-in, good enough for most uses
+"needle" in "haystack with needle inside"     # built-in C search, fast in practice, good enough for most uses
 
 s = "haystack with needle inside"
-s.find("needle")        # 15, index of first occurrence, -1 if not found
+s.find("needle")        # 14, index of first occurrence, -1 if not found
 ```
 
 ### Sliding Window: Longest Substring Without Repeating Characters
