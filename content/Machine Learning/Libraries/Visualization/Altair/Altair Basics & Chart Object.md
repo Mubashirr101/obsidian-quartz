@@ -15,7 +15,7 @@ pip install altair vega_datasets
 ```python
 import altair as alt
 import pandas as pd
-from vega_datasets import data      # built-in sample datasets
+from vega_datasets import data      # built-in sample datasets (Altair ≥ 5.5 also ships `from altair.datasets import data`)
 ```
 
 ## 🧱 The core pattern
@@ -33,7 +33,7 @@ alt.Chart(df).mark_point().encode(
 | `.mark_X()` | how to draw each row — point, bar, line, etc. |
 | `.encode(...)` | which columns map to which visual channels (x, y, color...) |
 
-> [!tip] Nothing renders until `.encode()` is called — `mark_point()` alone just sets the shape, `encode()` is what actually connects data to the chart.
+> [!tip] Without `.encode()` nothing is mapped to data — `mark_point()` alone just draws a single default point. `encode()` is what actually connects columns to the chart.
 
 ## 📊 Sample datasets
 
@@ -48,7 +48,7 @@ df = data.stocks()
 ```python
 chart = alt.Chart(df).mark_bar().encode(x="a", y="b")
 chart                    # Jupyter: auto-displays last expression in a cell
-chart.show()                 # opens in browser, works outside Jupyter too
+alt.renderers.enable("browser"); chart.show()   # outside Jupyter: opens in a browser (show() uses the active renderer)
 ```
 
 ## 🔤 Shorthand vs explicit encoding

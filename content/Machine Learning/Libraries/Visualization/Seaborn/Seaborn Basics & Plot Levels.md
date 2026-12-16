@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt
 | Level | Returns | Can combine with subplots? | Examples |
 |---|---|---|---|
 | Axes-level | a single `Axes` | Yes, pass `ax=` | `scatterplot`, `lineplot`, `barplot`, `boxplot`, `histplot`, `heatmap` |
-| Figure-level | a whole `Figure`, manages its own subplots | No, has its own `col=`/`row=` faceting instead | `relplot`, `catplot`, `displot`, `lmplot`, `pairplot`, `jointplot` |
+| Figure-level | a `FacetGrid` (or `PairGrid`/`JointGrid`) object that owns its own figure and subplots | No, has its own `col=`/`row=` faceting instead | `relplot`, `catplot`, `displot`, `lmplot`, `pairplot`, `jointplot` |
 
 ```python
 # Axes-level: fits into an existing subplot grid
@@ -57,7 +57,7 @@ sns.scatterplot(data=df, x="col1", y="col2", hue="col3", size="col4", style="col
 | Param | Role |
 |---|---|
 | `data=` | the DataFrame |
-| `x=`, `y=` | column names (strings), not raw arrays |
+| `x=`, `y=` | column names (strings); raw arrays also work, but names give automatic labels |
 | `hue=` | color by category |
 | `size=` | point/line size by value |
 | `style=` | marker/linestyle by category |

@@ -39,35 +39,33 @@ chart.configure_title(fontSize=18, anchor="start")
 chart.configure_view(strokeWidth=0)          # remove the chart border
 chart.configure_mark(opacity=0.8)
 ```
-> [!tip] `.configure_X()` methods only work on the TOP-LEVEL chart (after composing with `|`, `&`, `+`) — calling them on a sub-chart before composition has no effect on the final output.
+> [!tip] `.configure_X()` methods only work on the TOP-LEVEL chart (after composing with `|`, `&`, `+`) — calling them on a sub-chart and then composing it raises a `TypeError` ("Objects with 'config' attribute cannot be used within ...").
 
 ## 🎨 Built-in themes
 
 ```python
-alt.themes.enable("dark")
-alt.themes.enable("fivethirtyeight")
-alt.themes.enable("googlecharts")
-print(alt.themes.names())      # list all available themes
+alt.theme.enable("dark")              # Altair ≥ 5.5: alt.theme (the older alt.themes is deprecated)
+alt.theme.enable("fivethirtyeight")
+alt.theme.enable("googlecharts")
+print(alt.theme.names())      # list all available themes
 ```
 ```python
-alt.themes.enable("default")   # reset back to default
+alt.theme.enable("default")   # reset back to default
 ```
 > [!tip] Enabling a theme is global — set once near the top of a script/notebook, every chart created after inherits it, same idea as `sns.set_theme()` in Seaborn.
 
 ## 🖌️ Custom theme
 
 ```python
+@alt.theme.register("my_theme", enable=True)   # Altair ≥ 5.5; older: alt.themes.register(...) + alt.themes.enable(...)
 def my_theme():
-    return {
+    return alt.theme.ThemeConfig({
         "config": {
             "view": {"strokeWidth": 0},
             "axis": {"grid": False},
             "range": {"category": ["#e74c3c", "#3498db", "#2ecc71"]}
         }
-    }
-
-alt.themes.register("my_theme", my_theme)
-alt.themes.enable("my_theme")
+    })
 ```
 
 ## 📐 Sizing and shape

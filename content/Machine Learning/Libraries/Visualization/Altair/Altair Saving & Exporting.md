@@ -45,6 +45,7 @@ No `.show()` or `plt.show()` equivalent needed inside Jupyter itself.
 ## 🌐 Outside Jupyter (plain script)
 
 ```python
+alt.renderers.enable("browser")   # show() uses the active renderer; the default one needs IPython/Jupyter
 chart.show()      # opens in default browser via a local server
 ```
 

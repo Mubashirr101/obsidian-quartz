@@ -27,7 +27,7 @@ status: evergreen
 alt.X("category", type="nominal")   # explicit long form, same as "category:N"
 ```
 
-> [!warning] Wrong type = wrong chart. `:O` (ordinal) on a category sorts it in the given order; `:N` (nominal) sorts alphabetically by default. `:Q` on something that's really a category produces a nonsensical continuous axis.
+> [!warning] Wrong type = wrong chart. `:O` (ordinal) gets an ordered scale (e.g. a sequential color ramp) and sorts by value unless you pass `sort=[...]`; `:N` (nominal) treats values as unordered categories with distinct colors. `:Q` on something that's really a category produces a nonsensical continuous axis.
 
 ## 🗓️ Temporal formatting
 

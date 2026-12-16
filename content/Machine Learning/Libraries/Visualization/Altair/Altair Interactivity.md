@@ -7,7 +7,7 @@ status: evergreen
 
 # Altair Interactivity
 
-Altair's biggest differentiator: charts are interactive by default in a browser/Jupyter, and that interactivity is genuinely built into the spec, not bolted on.
+Altair's biggest differentiator: interactivity (pan/zoom via `.interactive()`, tooltips, selections) is one method call or encoding away, and it is genuinely built into the spec, not bolted on.
 
 ## 🖱️ Basic built-in interactivity
 

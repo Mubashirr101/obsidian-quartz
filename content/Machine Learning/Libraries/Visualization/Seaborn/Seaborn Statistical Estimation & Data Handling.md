@@ -31,7 +31,7 @@ sns.lineplot(data=df, x="x", y="y", errorbar=None)                      # no err
 sns.barplot(data=df, x="cat", y="y", errorbar="se")                        # standard error
 ```
 
-> [!note] Seaborn computes these automatically via bootstrapping when there are multiple y-values per x. This is the main thing that separates Seaborn's `lineplot`/`barplot` from plain matplotlib equivalents.
+> [!note] Seaborn computes these automatically when there are multiple y-values per x (confidence intervals by bootstrapping; `sd`, `se` and `pi` directly from the data). This is the main thing that separates Seaborn's `lineplot`/`barplot` from plain matplotlib equivalents.
 
 ## 🧮 estimator — how repeated values get aggregated
 

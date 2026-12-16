@@ -38,7 +38,7 @@ sns.heatmap(corr, mask=mask, annot=True, cmap="coolwarm", center=0)
 
 ```python
 sns.clustermap(matrix)
-sns.clustermap(matrix, cmap="viridis", standard_scale=1)      # standardize columns before clustering
+sns.clustermap(matrix, cmap="viridis", standard_scale=1)      # rescale each column to 0-1 before clustering (z_score=1 standardizes instead)
 sns.clustermap(matrix, method="average", metric="euclidean")     # clustering algorithm + distance metric
 sns.clustermap(matrix, row_cluster=False)                            # cluster only columns, not rows
 ```

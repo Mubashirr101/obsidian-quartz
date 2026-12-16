@@ -10,7 +10,7 @@ status: evergreen
 ## 🧊 3D plots
 
 ```python
-from mpl_toolkits.mplot3d import Axes3D   # registers 3D projection, import needed even if unused directly
+# no import needed for projection="3d" since Matplotlib 3.2 (older versions: from mpl_toolkits.mplot3d import Axes3D)
 
 fig = plt.figure()
 ax = fig.add_subplot(111, projection="3d")

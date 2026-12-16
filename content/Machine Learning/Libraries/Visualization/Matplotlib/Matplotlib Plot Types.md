@@ -60,7 +60,7 @@ ax.pie(sizes, explode=[0.1, 0, 0, 0], shadow=True)   # "explode" one slice out
 
 ```python
 ax.boxplot(data)                          # data = list of arrays, one box per array
-ax.boxplot(data, labels=["A", "B", "C"], vert=True, showmeans=True)
+ax.boxplot(data, tick_labels=["A", "B", "C"], orientation="vertical", showmeans=True)   # labels=/vert= in Matplotlib < 3.9 / < 3.10
 ```
 
 ## 🎻 Violin plot
