@@ -12,7 +12,7 @@ status: evergreen
 ```python
 app.config["SECRET_KEY"] = "value"
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///app.db"
-app.config["DEBUG"] = True
+app.config["DEBUG"] = True   # ⚠️ ignored by `flask run` - use `flask run --debug` / FLASK_DEBUG=1
 ```
 
 ## 📄 Config classes
@@ -113,7 +113,7 @@ myproject/
 
 ```python
 import os
-env = os.environ.get("FLASK_ENV", "development")
+env = os.environ.get("APP_ENV", "development")   # your own variable - Flask removed FLASK_ENV in 2.3
 config_class = ProductionConfig if env == "production" else DevelopmentConfig
 app = create_app(config_class)
 ```

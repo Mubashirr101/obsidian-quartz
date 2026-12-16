@@ -38,6 +38,9 @@ if __name__ == "__main__":
 export FLASK_APP=app.py       # Windows: set FLASK_APP=app.py
 export FLASK_DEBUG=1
 flask run
+
+# Flask 2.2+: no env vars needed (app.py / wsgi.py is auto-detected)
+flask --app app run --debug
 ```
 
 > [!warning] Dev server ≠ production. See [[Flask Testing & Deployment]] for Gunicorn/Nginx.

@@ -43,7 +43,7 @@ class User(db.Model):
 | `db.Text` | unbounded text |
 | `db.Boolean` | True/False |
 | `db.DateTime` | date + time |
-| `db.Float` | decimal |
+| `db.Float` | floating-point (use `db.Numeric` for exact decimals like money) |
 
 ## 🗂️ Create tables
 
@@ -65,8 +65,8 @@ db.session.commit()
 ```python
 User.query.all()
 User.query.first()
-User.query.get(1)
-User.query.get_or_404(1)                              # 404 if missing
+db.session.get(User, 1)                               # by primary key (User.query.get(1) is legacy in SQLAlchemy 2.x)
+db.get_or_404(User, 1)                                # 404 if missing (Flask-SQLAlchemy 3.x)
 User.query.filter_by(username="amit").first()             # exact match shorthand
 User.query.filter(User.email.like("%@example.com")).all()    # flexible filter
 User.query.order_by(User.username).all()

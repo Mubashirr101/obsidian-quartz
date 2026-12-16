@@ -89,7 +89,7 @@ def close_db(exception=None):
     if db is not None:
         db.close()
 ```
-> [!note] `teardown_request` runs no matter what (even on unhandled exceptions). `after_request` only runs on success.
+> [!note] `teardown_request` runs no matter what (even on unhandled exceptions). `after_request` is skipped when an unhandled exception occurs (it still runs for handled errors like a 404 page).
 
 ## 🌐 g object — per-request storage
 

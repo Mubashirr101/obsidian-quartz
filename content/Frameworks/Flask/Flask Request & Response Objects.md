@@ -29,9 +29,9 @@ request.url / request.path                    # full URL / just the path
 request.remote_addr                               # client IP
 ```
 
-> [!tip] Always use `.get()`, never `request.args["x"]` — raises an error if missing.
+> [!tip] Prefer `.get()` over `request.args["x"]` — the bracket form aborts with 400 Bad Request if the key is missing.
 
-> [!warning] `get_json()` returns `None` (not error) if Content-Type header is wrong, unless `force=True`.
+> [!warning] If the Content-Type isn't `application/json`, `get_json()` aborts with **415 Unsupported Media Type** (Flask 2.3+; older versions returned `None` or 400). Use `force=True` to parse anyway, or `silent=True` to get `None` instead of an error.
 
 ## 📤 Response shapes
 
@@ -42,7 +42,7 @@ return "Body", 404, {"X-Custom": "1"}       # tuple → status + headers
 
 from flask import jsonify
 return jsonify({"status": "ok"})              # JSON, correct Content-Type set automatically
-return {"status": "ok"}                          # plain dict also auto-converts to JSON (Flask 1.1+)
+return {"status": "ok"}                          # plain dict also auto-converts to JSON (Flask 1.1+; lists too since 2.2)
 
 from flask import Response
 r = Response("body", status=200, mimetype="text/plain")

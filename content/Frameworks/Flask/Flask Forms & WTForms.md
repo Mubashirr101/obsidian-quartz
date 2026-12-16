@@ -42,7 +42,7 @@ SelectField(choices=[("us","US"),("in","India")]), TextAreaField, DateField, Sub
 | Validator | Checks |
 |---|---|
 | `DataRequired()` | not empty |
-| `Email()` | valid email format |
+| `Email()` | valid email format (needs `pip install email-validator`) |
 | `Length(min=, max=)` | length range |
 | `EqualTo("field")` | matches another field (password confirm) |
 | `NumberRange(min=, max=)` | numeric range |

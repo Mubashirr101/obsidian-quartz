@@ -54,7 +54,7 @@ def delete_user(user_id):
 ```python
 @app.route("/api/users/<int:user_id>")
 def get_user(user_id):
-    user = User.query.get_or_404(user_id)
+    user = db.get_or_404(User, user_id)
     return jsonify(user.to_dict())
 
 class User(db.Model):

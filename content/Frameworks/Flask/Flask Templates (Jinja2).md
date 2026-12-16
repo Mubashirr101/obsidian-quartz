@@ -76,7 +76,7 @@ def home():
 {% block content %}<h1>Welcome</h1>{% endblock %}
 ```
 
-> [!warning] `{% extends %}` must be the first line in the child template.
+> [!warning] `{% extends %}` should be the first tag in the child template — anything outside `{% block %}`s in a child is ignored.
 
 ## 🧩 Includes
 

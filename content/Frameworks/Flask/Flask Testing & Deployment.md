@@ -40,7 +40,7 @@ def test_create_user(client):
     assert response.get_json()["username"] == "amit"
 
 def test_dashboard_requires_login(client):
-    assert client.get("/dashboard").status_code == 401
+    assert client.get("/dashboard").status_code in (302, 401)   # 302 → login page if login_view is set, else 401
 
 def test_dashboard_with_login(client):
     client.post("/login", data={"username": "amit", "password": "secret"})
@@ -79,7 +79,7 @@ pytest -k "test_login"        # match by name
 ```
 Nginx (reverse proxy, serves static, HTTPS) → Gunicorn (WSGI, multiple workers) → Flask app
 ```
-> [!warning] `app.run()` is single-threaded dev server. Never use in production. See [[Flask Basics & Application Setup]].
+> [!warning] `app.run()` is the Werkzeug development server — not built for security, stability or performance. Never use in production. See [[Flask Basics & Application Setup]].
 
 ## 🦄 Gunicorn
 

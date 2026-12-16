@@ -39,7 +39,7 @@ class User(db.Model, UserMixin):
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
 ```
-`UserMixin` provides `is_authenticated`, `is_active`, `get_id()` defaults.
+`UserMixin` provides `is_authenticated`, `is_active`, `is_anonymous`, `get_id()` defaults.
 
 ## ⚙️ Config
 
@@ -52,7 +52,7 @@ login_manager.login_view = "login"
 
 @login_manager.user_loader
 def load_user(user_id):
-    return User.query.get(int(user_id))
+    return db.session.get(User, int(user_id))
 ```
 
 ## 🔑 Login / logout
@@ -67,6 +67,7 @@ def login():
         login_user(user, remember=form.remember_me.data)
         return redirect(url_for("dashboard"))
     flash("Invalid username or password")   # generic on purpose, don't leak which part failed
+    return redirect(url_for("login"))        # a view must always return a response
 
 @app.route("/logout")
 @login_required

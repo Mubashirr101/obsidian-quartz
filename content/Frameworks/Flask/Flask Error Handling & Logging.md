@@ -85,8 +85,12 @@ if not app.debug:
 ## 🚨 Catch-all handler
 
 ```python
+from werkzeug.exceptions import HTTPException
+
 @app.errorhandler(Exception)
 def handle_unexpected(error):
+    if isinstance(error, HTTPException):   # an Exception handler also catches 404/405/etc.
+        return error                         # let those pass through unchanged
     app.logger.exception("Unhandled exception")
     return jsonify({"error": "An unexpected error occurred"}), 500
 ```

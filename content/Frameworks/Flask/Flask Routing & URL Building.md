@@ -27,8 +27,8 @@ def about():
 | Converter | Matches |
 |---|---|
 | `string` (default) | text, no slash |
-| `int` | positive integer |
-| `float` | positive float |
+| `int` | non-negative integer (`signed=True` to allow negatives) |
+| `float` | non-negative float (`signed=True` to allow negatives) |
 | `path` | text incl. slashes |
 | `uuid` | UUID format |
 
