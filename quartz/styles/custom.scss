@@ -1,3 +1,8 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+// Excalidraw diagrams: flip to dark in dark mode (same filter Excalidraw uses for its own dark exports)
+:root[saved-theme="dark"] img[src*="excalidraw/"][src$=".svg"] {
+  filter: invert(93%) hue-rotate(180deg);
+}
