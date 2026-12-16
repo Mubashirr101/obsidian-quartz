@@ -123,12 +123,13 @@ from lightgbm import LGBMClassifier
 from sklearn.ensemble import VotingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.svm import SVC
+from sklearn.calibration import CalibratedClassifierCV
 
 voting = VotingClassifier(
     estimators=[
         ("lr", LogisticRegression()),
         ("rf", RandomForestClassifier()),
-        ("svc", SVC(probability=True))
+        ("svc", CalibratedClassifierCV(SVC(), ensemble=False))   # soft voting needs predict_proba (older sklearn: SVC(probability=True))
     ],
     voting="soft"          # 'hard' = majority vote on labels; 'soft' = average predicted probabilities
 )

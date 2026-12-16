@@ -30,7 +30,7 @@ X_test_scaled = scaler.transform(X_test)          # transform only, never fit ag
 > Fitting any preprocessing step (scaler, imputer, feature selector, encoder) on data that includes the test set means the test set is no longer a true "unseen data" evaluation — reported performance will be optimistically biased and won't reflect real-world generalization.
 
 > [!tip] The fix: always use a Pipeline
-> Wrapping preprocessing + model in a [[04-Pipelines-ColumnTransformer|Pipeline]] and passing the WHOLE pipeline to `train_test_split`/`cross_val_score`/`GridSearchCV` makes leakage structurally impossible — each fold refits preprocessing only on that fold's training portion.
+> Wrapping preprocessing + model in a [[04-Pipelines-ColumnTransformer|Pipeline]] and fitting the WHOLE pipeline on the training split (or passing it to `cross_val_score`/`GridSearchCV`) makes leakage structurally impossible — each fold refits preprocessing only on that fold's training portion.
 
 ---
 

@@ -111,8 +111,8 @@ mean_absolute_percentage_error(y_test, y_pred)          # error as a % — scale
 |---|---|---|
 | MAE | Less | Same units as target, easy to explain |
 | MSE / RMSE | More (squares errors) | RMSE is same units, MSE is squared units |
-| R² | N/A | 0-1 scale, "% variance explained" |
-| MAPE | Less | Percentage — good for comparing across different scales |
+| R² | More (built on squared errors) | at most 1, "% variance explained"; can go negative on test data if the model is worse than predicting the mean |
+| MAPE | Less | Percentage — good for comparing across different scales, but blows up when true values are near 0 |
 
 ---
 

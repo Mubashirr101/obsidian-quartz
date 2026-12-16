@@ -40,7 +40,7 @@ grid.predict(X_test)                # GridSearchCV itself can predict directly (
 ```
 
 > [!warning] Grid search scales combinatorially
-> 3 params × 4 values × 3 values × 5-fold CV = 3×4×3×5 = 180 model fits. Grid search gets expensive fast with many hyperparameters — consider `RandomizedSearchCV` for larger search spaces.
+> 3 × 4 × 3 = 36 parameter combinations, × 5 folds = 180 model fits (plus one final refit on the best combination). Grid search gets expensive fast with many hyperparameters — consider `RandomizedSearchCV` for larger search spaces.
 
 ---
 
@@ -78,7 +78,7 @@ random_search.fit(X_train, y_train)
 
 ```python
 param_grid = {
-    "model__C": [0.1, 1, 10],                        # "stepname__paramname" syntax
+    "model__C": [0.1, 1, 10],                        # "stepname__paramname" syntax (LogisticRegression: model__alpha on sklearn ≥ 1.10)
     "preprocessor__num__imputer__strategy": ["mean", "median"]
 }
 grid = GridSearchCV(full_pipeline, param_grid, cv=5)
@@ -138,7 +138,7 @@ train_scores, val_scores = validation_curve(
 ## Bayesian / Advanced Search (External Libraries)
 
 ```python
-# pip install scikit-optimize
+# pip install scikit-optimize   (no longer actively maintained; Optuna is the common modern alternative)
 from skopt import BayesSearchCV
 
 opt = BayesSearchCV(model, search_spaces, n_iter=32, cv=5)

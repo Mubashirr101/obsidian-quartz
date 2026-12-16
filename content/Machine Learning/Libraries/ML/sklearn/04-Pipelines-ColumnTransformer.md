@@ -145,7 +145,7 @@ combined = FeatureUnion([
 from sklearn.model_selection import GridSearchCV
 
 param_grid = {
-    "model__C": [0.1, 1, 10],                 # note the "stepname__paramname" syntax
+    "model__C": [0.1, 1, 10],                 # note the "stepname__paramname" syntax (use model__alpha on sklearn ≥ 1.10)
     "preprocessor__num__imputer__strategy": ["mean", "median"]
 }
 

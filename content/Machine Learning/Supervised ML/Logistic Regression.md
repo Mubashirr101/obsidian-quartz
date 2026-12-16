@@ -67,7 +67,7 @@ It's minimized using [[gradient-descent|Gradient Descent]].
 ```python
 from sklearn.linear_model import LogisticRegression
 
-model = LogisticRegression(C=1.0)      # C = 1/regularization strength
+model = LogisticRegression(C=1.0)      # C = 1/regularization strength (sklearn ≥ 1.10 prefers alpha=1/C; C is deprecated)
 model.fit(X_train, y_train)
 
 model.predict_proba(X_test)[:, 1]      # probability of class 1

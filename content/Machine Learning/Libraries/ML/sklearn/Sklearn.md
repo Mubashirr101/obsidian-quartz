@@ -23,7 +23,7 @@ from sklearn.model_selection import train_test_split
 ```
 
 > [!info] Version note
-> Assumes **scikit-learn ≥ 1.3**. Key modern conventions: `set_output(transform="pandas")` for DataFrame-native pipelines, and consistent `get_feature_names_out()` across transformers.
+> Assumes **scikit-learn ≥ 1.3**, checked against **1.10** (current). Recent API changes flagged in the notes: `LogisticRegression` dropped `penalty=`/`multi_class=` and replaced `C` with `alpha = 1/C` (1.10), and `SVC(probability=True)` is deprecated in favor of `CalibratedClassifierCV` (1.9). Key modern conventions: `set_output(transform="pandas")` for DataFrame-native pipelines, and consistent `get_feature_names_out()` across transformers.
 
 ---
 

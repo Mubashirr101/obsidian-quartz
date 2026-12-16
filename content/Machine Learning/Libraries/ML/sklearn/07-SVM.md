@@ -20,7 +20,7 @@ model = SVC(
     C=1.0,                 # regularization — smaller C = wider margin, more tolerance for misclassification
     kernel="rbf",             # 'linear' | 'poly' | 'rbf' | 'sigmoid'
     gamma="scale",               # kernel coefficient for rbf/poly/sigmoid — controls influence radius of a single point
-    probability=False              # set True to enable .predict_proba() (slower, uses internal CV)
+    probability=False              # True enables .predict_proba() (slower, internal CV); deprecated in 1.9 — wrap in CalibratedClassifierCV(SVC(), ensemble=False) instead
 )
 model.fit(X_train, y_train)
 model.predict(X_test)

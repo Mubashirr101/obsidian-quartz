@@ -56,6 +56,8 @@ X_tfidf = tfidf.fit_transform(corpus)
 **Formula intuition:**
 `TF-IDF(term, doc) = TermFrequency(term, doc) × log(TotalDocs / DocsContainingTerm)`
 
+(sklearn's default uses a smoothed IDF, `ln((1 + N) / (1 + df)) + 1`, and then L2-normalizes each document row.)
+
 ---
 
 ## `TfidfTransformer` (Apply TF-IDF to Existing Counts)

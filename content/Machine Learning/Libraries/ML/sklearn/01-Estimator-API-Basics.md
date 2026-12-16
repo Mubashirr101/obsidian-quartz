@@ -84,9 +84,9 @@ model.n_features_in_             # number of features seen during fit
 ## Hyperparameters vs Learned Parameters
 
 ```python
-model = LogisticRegression(C=1.0, penalty="l2", max_iter=1000)  # hyperparameters set at construction
+model = LogisticRegression(alpha=1.0, max_iter=1000)  # hyperparameters set at construction (sklearn < 1.10: C=1.0, where C = 1/alpha)
 model.get_params()          # dict of current hyperparameters
-model.set_params(C=0.5)       # change a hyperparameter (before re-fitting)
+model.set_params(alpha=2.0)   # change a hyperparameter (before re-fitting)
 ```
 
 ---

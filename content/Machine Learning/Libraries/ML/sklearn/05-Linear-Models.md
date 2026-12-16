@@ -67,12 +67,14 @@ model.alpha_    # the alpha that performed best
 from sklearn.linear_model import LogisticRegression
 
 model = LogisticRegression(
-    penalty="l2",          # 'l1' | 'l2' | 'elasticnet' | None
-    C=1.0,                    # inverse of regularization strength — SMALLER C = STRONGER regularization
-    solver="lbfgs",             # optimization algorithm; 'liblinear' for small data + L1, 'saga' for large/elasticnet
-    max_iter=1000,                # increase if convergence warning appears
-    multi_class="auto"              # handles multi-class automatically (one-vs-rest or multinomial)
-)
+    alpha=1.0,             # regularization strength — LARGER alpha = STRONGER regularization (sklearn ≥ 1.10)
+    l1_ratio=0.0,          # 0 = L2, 1 = L1, in between = elastic-net (replaces penalty=, removed in 1.10)
+    solver="lbfgs",        # optimization algorithm; 'liblinear' for small data + L1, 'saga' for elastic-net
+    max_iter=1000,         # increase if convergence warning appears
+)                          # multi-class is handled automatically (multinomial); the multi_class= argument was removed
+
+# sklearn < 1.10 spelling of the same model:
+# LogisticRegression(penalty="l2", C=1.0, solver="lbfgs", max_iter=1000)
 
 model.fit(X_train, y_train)
 model.predict(X_test)                # class labels
@@ -81,7 +83,7 @@ model.coef_                              # log-odds coefficients per feature
 ```
 
 > [!warning] `C` is the INVERSE of regularization strength
-> Unlike `alpha` in Ridge/Lasso, smaller `C` in LogisticRegression means stronger regularization — an easy mix-up.
+> In older code, LogisticRegression (and SVMs) use `C`, where smaller `C` means stronger regularization — the opposite of `alpha` in Ridge/Lasso, an easy mix-up. From sklearn 1.10, LogisticRegression takes `alpha = 1/C` instead (`C` still works but is deprecated).
 
 ---
 
@@ -113,7 +115,7 @@ SGDClassifier(loss="log_loss", penalty="l2")   # log_loss = logistic regression 
 ```
 
 > [!tip] Use SGD variants for very large datasets
-> `LinearRegression`/`LogisticRegression` solve exactly (or via full-batch optimization) and can be slow/memory-heavy on huge datasets. `SGDRegressor`/`SGDClassifier` process data in mini-batches, making them far more scalable.
+> `LinearRegression`/`LogisticRegression` solve exactly (or via full-batch optimization) and can be slow/memory-heavy on huge datasets. `SGDRegressor`/`SGDClassifier` update the weights one sample at a time (and support `partial_fit()` for out-of-core batches), making them far more scalable.
 
 ---
 
