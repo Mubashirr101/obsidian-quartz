@@ -89,10 +89,12 @@ SELECT users.id, users.name FROM users JOIN orders ON users.id = orders.user_id;
 ## Implicit Type Casting Surprises
 
 ```sql
-SELECT '5' + 3;               -- ERROR in Postgres - unlike some databases, no automatic string-to-int coercion here
-SELECT '5'::INT + 3;             -- CORRECT - explicit cast required
+SELECT '5'::TEXT + 3;          -- ERROR: operator does not exist: text + integer (no automatic text-to-int coercion)
+SELECT zip_code + 1 FROM users;   -- same ERROR if zip_code is a TEXT column
+SELECT '5'::INT + 3;             -- CORRECT - explicit cast
 
-SELECT * FROM users WHERE id = '5';   -- often works (implicit cast in a comparison context) but explicit is safer
+SELECT '5' + 3;                      -- works (8) - a bare quoted literal has no type yet, so Postgres infers integer
+SELECT * FROM users WHERE id = '5';   -- works for the same reason
 ```
 
 > [!tip] Postgres is stricter about implicit type conversion than MySQL/SQLite
@@ -111,8 +113,11 @@ CREATE TABLE users (
 ```
 
 ```sql
-SELECT id, name FROM users;   -- missing comma between id and name -> syntax error, easy typo
+SELECT id name FROM users;   -- missing comma -> NOT an error: returns ONE column, "id" renamed to "name"
 ```
+
+> [!warning] A missing comma in a SELECT list fails silently
+> `a b` is read as "column `a` with alias `b`" (the `AS` is optional), so you get fewer columns than expected instead of an error.
 
 ---
 
@@ -156,7 +161,7 @@ SELECT * FROM pg_stat_activity WHERE state = 'idle in transaction';
 ```sql
 -- After manually inserting rows with explicit IDs (e.g. from a data migration), the sequence can fall behind:
 INSERT INTO users (id, name) VALUES (500, 'Manual Insert');
-INSERT INTO users (name) VALUES ('Next Auto');    -- ERROR: duplicate key - sequence still thinks next id is < 500
+INSERT INTO users (name) VALUES ('Next Auto');    -- works for now, but once the sequence reaches 500: ERROR duplicate key
 
 SELECT setval('users_id_seq', (SELECT MAX(id) FROM users));   -- manually resync the sequence
 ```

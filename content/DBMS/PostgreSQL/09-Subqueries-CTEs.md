@@ -154,7 +154,7 @@ SELECT * FROM expensive_calc WHERE another_condition;
 ```
 
 > [!info] Why this matters
-> Since Postgres 12, CTEs are "inlined" (optimized like a subquery) by default unless marked `MATERIALIZED`, which forces the CTE to be computed once and cached. Use `MATERIALIZED` when the CTE is expensive and referenced multiple times; use `NOT MATERIALIZED` to hint the planner to inline it for better optimization opportunities.
+> Since Postgres 12, a CTE is "inlined" (optimized like a subquery) by default if it is non-recursive, has no side effects, and is referenced only **once**; otherwise it is computed once and cached. `MATERIALIZED` forces the caching behaviour. Use `MATERIALIZED` when the CTE is expensive and referenced multiple times; use `NOT MATERIALIZED` to hint the planner to inline it for better optimization opportunities.
 
 ---
 

@@ -45,7 +45,7 @@ GROUP BY city, gender;              -- multi-column grouping
 ```
 
 > [!warning] Every non-aggregated column in `SELECT` must appear in `GROUP BY`
-> `SELECT city, name, COUNT(*) FROM users GROUP BY city` raises an error - `name` isn't aggregated and isn't grouped by, so Postgres doesn't know which row's `name` to show per city group.
+> `SELECT city, name, COUNT(*) FROM users GROUP BY city` raises an error - `name` isn't aggregated and isn't grouped by, so Postgres doesn't know which row's `name` to show per city group. (One exception: if you group by a table's primary key, Postgres lets you select that table's other columns too, since they're functionally dependent on it - e.g. `GROUP BY u.id` lets you select `u.name`.)
 
 ---
 
@@ -93,7 +93,7 @@ ORDER BY total_spent DESC;
 
 ---
 
-## `FILTER` - Conditional Aggregation (Postgres-Specific, Cleaner Than `CASE`)
+## `FILTER` - Conditional Aggregation (Cleaner Than `CASE`)
 
 ```sql
 SELECT
@@ -106,7 +106,7 @@ GROUP BY city;
 ```
 
 > [!tip] `FILTER` vs the older `CASE WHEN ... THEN 1 ELSE 0 END` pattern
-> `COUNT(*) FILTER (WHERE condition)` is clearer and specific to Postgres's aggregate syntax - functionally equivalent to `SUM(CASE WHEN condition THEN 1 ELSE 0 END)` but far more readable.
+> `COUNT(*) FILTER (WHERE condition)` is SQL-standard syntax that Postgres (and SQLite) support, though some databases such as MySQL do not - functionally equivalent to `SUM(CASE WHEN condition THEN 1 ELSE 0 END)` but far more readable.
 
 ---
 

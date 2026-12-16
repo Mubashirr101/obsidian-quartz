@@ -138,6 +138,8 @@ WHEN NOT MATCHED THEN
 ```sql
 COPY users (name, email) FROM '/path/to/users.csv' WITH (FORMAT csv, HEADER true);
 COPY users TO '/path/to/export.csv' WITH (FORMAT csv, HEADER true);
+-- server-side COPY reads/writes files on the DATABASE SERVER's disk, and needs superuser
+-- or the pg_read_server_files / pg_write_server_files role
 ```
 
 ```bash

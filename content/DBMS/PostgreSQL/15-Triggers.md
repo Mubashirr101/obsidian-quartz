@@ -146,7 +146,12 @@ EXECUTE FUNCTION prevent_negative_balance();
 ```
 
 > [!tip] `RAISE EXCEPTION` inside a `BEFORE` trigger blocks the operation entirely
-> The whole statement is rolled back - a powerful way to enforce invariants that a simple `CHECK` constraint can't express (e.g. rules spanning multiple tables).
+> The statement fails and the surrounding transaction is aborted - a powerful way to enforce invariants that a simple `CHECK` constraint can't express (e.g. rules spanning multiple tables).
+
+---
+
+> [!info] Silently skipping instead of failing
+> A `BEFORE ... FOR EACH ROW` trigger can also `RETURN NULL` - Postgres then quietly skips the operation for that row (no error, nothing written).
 
 ---
 
@@ -157,7 +162,8 @@ EXECUTE FUNCTION prevent_negative_balance();
 
 ALTER TABLE users DISABLE TRIGGER trg_users_updated_at;   -- temporarily turn a trigger off
 ALTER TABLE users ENABLE TRIGGER trg_users_updated_at;
-ALTER TABLE users DISABLE TRIGGER ALL;                        -- disable ALL triggers on the table (e.g. for bulk loads)
+ALTER TABLE users DISABLE TRIGGER ALL;                        -- disable ALL triggers, incl. internal FK-check triggers (superuser only)
+ALTER TABLE users DISABLE TRIGGER USER;                       -- disable only user-defined triggers
 
 DROP TRIGGER trg_users_updated_at ON users;
 ```

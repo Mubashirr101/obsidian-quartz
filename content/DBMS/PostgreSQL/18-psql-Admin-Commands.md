@@ -122,8 +122,8 @@ pg_dumpall -U username -f full_cluster_backup.sql
 ## `VACUUM` & `ANALYZE` - Routine Maintenance
 
 ```sql
-VACUUM users;                  -- reclaims space from deleted/updated rows (MVCC "dead tuples")
-VACUUM FULL users;                -- more aggressive, rewrites the table, LOCKS it - use sparingly, during downtime
+VACUUM users;                  -- makes space from deleted/updated rows (MVCC "dead tuples") reusable; doesn't usually shrink the file
+VACUUM FULL users;                -- rewrites the table to return space to the OS, LOCKS it - use sparingly, during downtime
 VACUUM ANALYZE users;                -- vacuum + refresh planner statistics (recommended combo)
 ANALYZE users;                          -- just refresh statistics, no cleanup
 
@@ -153,7 +153,7 @@ SELECT pg_size_pretty(pg_total_relation_size('users'));             -- table siz
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";     -- e.g. for uuid_generate_v4()
-CREATE EXTENSION IF NOT EXISTS pgcrypto;           -- e.g. for gen_random_uuid(), hashing functions
+CREATE EXTENSION IF NOT EXISTS pgcrypto;           -- hashing/encryption functions (gen_random_uuid() is built in since PG 13)
 CREATE EXTENSION IF NOT EXISTS pg_trgm;              -- trigram matching, powers fuzzy/similarity text search
 
 \dx                    -- list installed extensions

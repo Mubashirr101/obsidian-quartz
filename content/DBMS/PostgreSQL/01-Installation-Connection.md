@@ -89,8 +89,11 @@ psql "postgresql://username:password@localhost:5432/mydb"   # full connection UR
 CREATE ROLE myuser WITH LOGIN PASSWORD 'secret';
 ALTER ROLE myuser CREATEDB;                          -- grant permission to create databases
 CREATE DATABASE mydb OWNER myuser;
-GRANT ALL PRIVILEGES ON DATABASE mydb TO myuser;
+GRANT ALL PRIVILEGES ON DATABASE mydb TO myuser;   -- only CONNECT/CREATE/TEMP on the database itself, NOT on its tables
 ```
+
+> [!warning] Database privileges are not table privileges
+> `GRANT ALL ON DATABASE` does not let a role read or write the tables inside it. Table access is granted separately, e.g. `GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO myuser;` (or make the role the owner of the database/tables).
 
 ```bash
 createuser myuser        # shell shortcut, equivalent to CREATE ROLE

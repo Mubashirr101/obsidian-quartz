@@ -55,16 +55,16 @@ CREATE TABLE orders (
 ```sql
 user_id BIGINT REFERENCES users(id) ON DELETE CASCADE     -- deleting a user deletes their orders too
 user_id BIGINT REFERENCES users(id) ON DELETE SET NULL      -- deleting a user nulls out this column instead
-user_id BIGINT REFERENCES users(id) ON DELETE RESTRICT         -- (default) blocks deletion of a referenced user
+user_id BIGINT REFERENCES users(id) ON DELETE RESTRICT         -- blocks deletion of a referenced user (default NO ACTION behaves almost the same)
 ```
 
 | Action | Behavior when the referenced row is deleted |
 |---|---|
-| `RESTRICT` (default) | blocks the delete entirely if references exist |
+| `NO ACTION` (default) | blocks the delete if references still exist when the check runs (end of statement, or at `COMMIT` if the constraint is `DEFERRABLE INITIALLY DEFERRED`) |
+| `RESTRICT` | blocks the delete immediately; can never be deferred |
 | `CASCADE` | deletes/updates dependent rows automatically |
 | `SET NULL` | sets the foreign key column to `NULL` |
 | `SET DEFAULT` | sets the foreign key column to its default value |
-| `NO ACTION` | similar to `RESTRICT`, but check is deferred until end of transaction |
 
 > [!warning] `ON DELETE CASCADE` is powerful and dangerous
 > A careless cascade chain can silently delete far more data than intended. Use it deliberately (e.g. deleting a user's own private data), and double-check cascade chains in schemas with many interlinked foreign keys.
@@ -88,7 +88,7 @@ CREATE TABLE enrollments (
 ```
 
 > [!info] `UNIQUE` allows multiple `NULL`s
-> Unlike non-null values, `NULL` is never considered equal to another `NULL` under standard SQL semantics - so a `UNIQUE` column can contain many `NULL` rows simultaneously without violation.
+> Unlike non-null values, `NULL` is never considered equal to another `NULL` under standard SQL semantics - so a `UNIQUE` column can contain many `NULL` rows simultaneously without violation. Since Postgres 15 you can opt out with `UNIQUE NULLS NOT DISTINCT (email)`, which allows at most one `NULL`.
 
 ---
 

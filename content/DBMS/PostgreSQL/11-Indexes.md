@@ -105,6 +105,9 @@ EXPLAIN SELECT * FROM users WHERE email = 'alice@example.com';           -- show
 EXPLAIN ANALYZE SELECT * FROM users WHERE email = 'alice@example.com';     -- actually RUNS the query, shows real timing too
 ```
 
+> [!warning] `EXPLAIN ANALYZE` really executes the statement
+> On an `UPDATE`/`DELETE`/`INSERT` it changes data. Wrap it in a transaction you roll back: `BEGIN; EXPLAIN ANALYZE DELETE ...; ROLLBACK;`
+
 ```
 Seq Scan on users  (cost=0.00..25.00 rows=1 width=64) (actual time=0.015..0.412 rows=1 loops=1)
   Filter: (email = 'alice@example.com'::text)

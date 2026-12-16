@@ -106,9 +106,13 @@ FROM employees;
 SELECT
     order_date, amount,
     SUM(amount) OVER (ORDER BY order_date) AS running_total,
-    AVG(amount) OVER (ORDER BY order_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS trailing_7day_avg
+    AVG(amount) OVER (ORDER BY order_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS trailing_7row_avg
 FROM orders;
+-- ROWS = the last 7 ROWS; it only equals "7 days" if there is exactly one row per day (see RANGE below)
 ```
+
+> [!warning] Ties in a running total
+> With just `ORDER BY`, the default frame is `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`, which includes all rows that tie on the `ORDER BY` value. Two orders on the same date therefore both show the same running total (the total including both). Add `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` (or a tiebreaker column) for a strict row-by-row total.
 
 ### Frame Clauses - Controlling Which Rows Are "In the Window"
 

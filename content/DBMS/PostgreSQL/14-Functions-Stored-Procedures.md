@@ -147,11 +147,11 @@ BEGIN
 END;
 $$;
 
-CALL transfer_funds(1, 2, 100);
+CALL transfer_funds(1, 2, 100);   -- the COMMIT inside only works if CALL is NOT itself inside a BEGIN ... block
 ```
 
 > [!info] Function vs Procedure
-> Functions are invoked inside a `SELECT`/expression and always return a value; they run within the caller's existing transaction and cannot `COMMIT`/`ROLLBACK` themselves. Procedures are invoked with `CALL`, don't have to return anything, and CAN control their own transactions internally - useful for multi-step batch jobs.
+> Functions are invoked inside a `SELECT`/expression and return a value (possibly `void`); they run within the caller's existing transaction and cannot `COMMIT`/`ROLLBACK` themselves. Procedures are invoked with `CALL`, don't have to return anything, and CAN control their own transactions internally - useful for multi-step batch jobs.
 
 ---
 

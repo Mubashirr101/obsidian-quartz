@@ -123,11 +123,11 @@ metadata JSONB          -- stores a decomposed BINARY format, supports indexing,
 ## UUID
 
 ```sql
-id UUID DEFAULT gen_random_uuid() PRIMARY KEY   -- requires the pgcrypto extension (built-in since PG 13)
+id UUID DEFAULT gen_random_uuid() PRIMARY KEY   -- built into core since PG 13, no extension needed
 ```
 
 ```sql
-CREATE EXTENSION IF NOT EXISTS "pgcrypto";   -- enable if gen_random_uuid() isn't available
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";   -- only needed on PG 12 and older, where gen_random_uuid() came from pgcrypto
 ```
 
 > [!tip] UUID vs SERIAL for primary keys

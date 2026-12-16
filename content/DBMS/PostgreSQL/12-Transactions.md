@@ -88,8 +88,8 @@ BEGIN ISOLATION LEVEL SERIALIZABLE;
 |---|---|
 | `READ UNCOMMITTED` | (treated identically to `READ COMMITTED` in Postgres - true dirty reads never happen) |
 | `READ COMMITTED` (default) | dirty reads only - each statement sees a fresh snapshot of committed data |
-| `REPEATABLE READ` | dirty reads + non-repeatable reads - the whole transaction sees one consistent snapshot |
-| `SERIALIZABLE` | everything above + phantom reads and write skew - behaves as if transactions ran one at a time |
+| `REPEATABLE READ` | dirty reads + non-repeatable reads + phantom reads (in Postgres; the SQL standard only requires the first two) - the whole transaction sees one consistent snapshot |
+| `SERIALIZABLE` | everything above + serialization anomalies such as write skew - behaves as if transactions ran one at a time |
 
 ```mermaid
 graph TD

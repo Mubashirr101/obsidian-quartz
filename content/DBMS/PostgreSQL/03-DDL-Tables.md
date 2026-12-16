@@ -72,7 +72,7 @@ SELECT * FROM users WHERE is_active = true;
 ### `LIKE` (Copy Structure from Another Table)
 
 ```sql
-CREATE TABLE users_backup (LIKE users INCLUDING ALL);   -- copies columns, constraints, indexes, defaults
+CREATE TABLE users_backup (LIKE users INCLUDING ALL);   -- copies columns, defaults, CHECK/NOT NULL constraints, indexes (NOT foreign keys)
 ```
 
 ---
@@ -117,13 +117,13 @@ DROP TABLE users CASCADE;     -- also drops dependent objects (views, foreign ke
 ## `TRUNCATE` (Fast Delete-All)
 
 ```sql
-TRUNCATE TABLE users;                       -- removes ALL rows, resets identity sequences
-TRUNCATE TABLE users RESTART IDENTITY;        -- explicitly reset auto-increment counters
+TRUNCATE TABLE users;                       -- removes ALL rows (identity/sequence counters keep going: CONTINUE IDENTITY is the default)
+TRUNCATE TABLE users RESTART IDENTITY;        -- also reset the table's auto-increment counters
 TRUNCATE TABLE users CASCADE;                   -- also truncate tables with foreign keys pointing here
 ```
 
 > [!tip] `TRUNCATE` vs `DELETE FROM table` (no WHERE)
-> `TRUNCATE` is much faster on large tables because it deallocates whole data pages instead of logging each row deletion individually, but it can't be filtered with `WHERE` and resets identity sequences by default.
+> `TRUNCATE` is much faster on large tables because it deallocates whole data pages instead of logging each row deletion individually, but it can't be filtered with `WHERE`, doesn't fire `ON DELETE` triggers, and only resets identity sequences if you add `RESTART IDENTITY`.
 
 ---
 
