@@ -86,7 +86,7 @@ int main() {
 
 Before your actual C++ code is genuinely compiled at all, a separate, distinct step called preprocessing runs first, handling any line that begins with a hash symbol `#`, referred to as a "preprocessor directive."
 
-### #include: pulling in other files
+### `#include`: pulling in other files
 
 ```cpp
 #include <iostream>    // ANGLE brackets, used for STANDARD library headers
@@ -96,7 +96,7 @@ Before your actual C++ code is genuinely compiled at all, a separate, distinct s
 > [!note] Why the choice between angle brackets and double quotes genuinely matters here
 > Angle brackets tell the compiler to specifically search within its own standard, predefined set of system include directories, the genuine location where standard library headers like `<iostream>` themselves actually, physically live. Double quotes instead tell it to first specifically search relative to your own current, actual project directory, before ever falling back to those same standard system locations, making double quotes the genuinely correct, appropriate choice specifically for your own project's own local header files.
 
-### #define: simple, direct macros
+### `#define`: simple, direct macros
 
 ```cpp
 #define PI 3.14159
@@ -106,7 +106,7 @@ double area = PI * radius * radius;
 // entirely BEFORE the actual compiler itself ever even sees the resulting code at all
 ```
 
-> [!warning] const is genuinely preferred over #define for defining constants in modern C++
+> [!warning] const is genuinely preferred over `#define` for defining constants in modern C++
 > A `#define` macro is genuinely just a simple, literal, direct text substitution, performed entirely before real compilation even begins, meaning it has absolutely no real awareness of C++'s own type system, its scoping rules, or anything else about the actual language itself at all. A `const` variable, already covered in [[C++ Data Types & Variables]], accomplishes the exact same practical goal while remaining fully, genuinely type safe, properly scoped, and directly, easily visible and inspectable within an actual debugger, which a `#define` macro, being purely raw, invisible text substitution, genuinely is not. Modern C++ style guides consistently, strongly recommend `const` or `constexpr` over `#define` for defining constants specifically, reserving `#define` mainly, primarily for genuine conditional compilation instead, covered directly next.
 
 ### Conditional compilation

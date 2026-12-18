@@ -140,4 +140,4 @@ public:
 
 ## 🔗 Where to go next
 
-With these modern features covered, you now have a genuinely solid, complete foundation across the entire language. Continue to [[C++ Multithreading & Concurrency]] to see how C++ extends into genuinely running code concurrently across multiple threads, or revisit the [[C++]] main note for the complete map of everything covered throughout this folder.
+With these modern features covered, you now have a genuinely solid, complete foundation across the entire language. Continue to [[C++ Multithreading & Concurrency]] to see how C++ extends into genuinely running code concurrently across multiple threads, or revisit the [[Programming/Languages/C++/C++|C++]] main note for the complete map of everything covered throughout this folder.

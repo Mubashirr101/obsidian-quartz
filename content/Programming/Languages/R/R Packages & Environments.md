@@ -98,4 +98,4 @@ A namespace is closely related to an environment, but specifically refers to the
 
 ## 🔗 Where to go next
 
-This note closes the loop on how R organizes and finds code, tying back to the scope concepts first introduced in [[R Functions]]. From here, revisit the [[R]] main note for the full map of everything covered across this folder, or dive back into [[R dplyr & Tidyverse]] and [[R ggplot2 Visualization]] to put the whole toolkit into practice on a real dataset.
+This note closes the loop on how R organizes and finds code, tying back to the scope concepts first introduced in [[R Functions]]. From here, revisit the [[Programming/Languages/R/R|R]] main note for the full map of everything covered across this folder, or dive back into [[R dplyr & Tidyverse]] and [[R ggplot2 Visualization]] to put the whole toolkit into practice on a real dataset.

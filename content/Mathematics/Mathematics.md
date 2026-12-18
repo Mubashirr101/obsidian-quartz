@@ -1,4 +1,4 @@
-1. [[Statistics]]
+1. [[Mathematics/Statistics/Statistics|Statistics]]
 2. Linear Algebra
-3. [[Calculus]]
+3. [[Mathematics/Calculus/Calculus|Calculus]]
 4. 

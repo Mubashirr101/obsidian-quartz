@@ -18,7 +18,7 @@ Statistical plotting library built directly on top of Matplotlib. Works natively
 | Defaults | Minimal | Polished out of the box |
 | Control | Full, low-level | High-level, less fine-grained (drop to matplotlib `ax` for that) |
 
-> [!tip] Seaborn plots return a matplotlib `Axes` (or a `FacetGrid`/`PairGrid`/`JointGrid` for figure-level functions; reach the figure via `g.figure`) — use `ax.set_...()` / `plt.` calls on top for anything Seaborn doesn't expose directly. See [[Matplotlib]] for those.
+> [!tip] Seaborn plots return a matplotlib `Axes` (or a `FacetGrid`/`PairGrid`/`JointGrid` for figure-level functions; reach the figure via `g.figure`) — use `ax.set_...()` / `plt.` calls on top for anything Seaborn doesn't expose directly. See [[Machine Learning/Libraries/Visualization/Matplotlib/Matplotlib|Matplotlib]] for those.
 
 ## 📚 Map of Content
 

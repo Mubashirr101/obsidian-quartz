@@ -5,7 +5,7 @@ tags:
   - calculus
 ---
 > [!Definition]
-> **Differential calculus** is the branch of [[Calculus]] that studies **rates of change**: how fast a quantity changes when its input changes. Its main tool is the **derivative**, which gives the slope of a curve at any single point.
+> **Differential calculus** is the branch of [[Mathematics/Calculus/Calculus|Calculus]] that studies **rates of change**: how fast a quantity changes when its input changes. Its main tool is the **derivative**, which gives the slope of a curve at any single point.
 
 ## Diagram
 
@@ -64,5 +64,5 @@ When a function has several inputs, like $J(\theta_0, \theta_1)$, a **partial de
 
 ## Related
 
-- [[Calculus]]
+- [[Mathematics/Calculus/Calculus|Calculus]]
 - [[Integral Calculus]] → the reverse operation

@@ -78,4 +78,4 @@ alt.data_transformers.enable("vegafusion")     # better long-term fix: pushes ag
 
 ## 🔗 Related
 
-[[Altair Styling & Themes]] · [[Altair]]
+[[Altair Styling & Themes]] · [[Machine Learning/Libraries/Visualization/Altair/Altair|Altair]]

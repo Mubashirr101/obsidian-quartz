@@ -83,4 +83,4 @@ sns.barplot(data=df, x="day", y="total_bill", hue="sex", hue_order=["Male", "Fem
 
 ## 🔗 Related
 
-[[Seaborn Categorical Plots]] · [[Seaborn Relational Plots]] · [[Seaborn]]
+[[Seaborn Categorical Plots]] · [[Seaborn Relational Plots]] · [[Machine Learning/Libraries/Visualization/Seaborn/Seaborn|Seaborn]]

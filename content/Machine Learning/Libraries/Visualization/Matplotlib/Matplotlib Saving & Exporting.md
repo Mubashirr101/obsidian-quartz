@@ -68,4 +68,4 @@ plt.show()                    # then show — plt.show() can clear the figure on
 
 ## 🔗 Next
 
-[[Matplotlib Advanced (3D Animation Style Sheets)]] · [[Matplotlib]]
+[[Matplotlib Advanced (3D Animation Style Sheets)]] · [[Machine Learning/Libraries/Visualization/Matplotlib/Matplotlib|Matplotlib]]

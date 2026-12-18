@@ -99,4 +99,4 @@ matplotlib.use("Agg")                     # non-interactive backend, faster for 
 
 ## 🔗 Back to
 
-[[Matplotlib]]
+[[Machine Learning/Libraries/Visualization/Matplotlib/Matplotlib|Matplotlib]]

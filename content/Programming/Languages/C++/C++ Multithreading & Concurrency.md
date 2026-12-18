@@ -144,4 +144,4 @@ void increment() {
 
 ## 🔗 Where to go next
 
-Multithreading directly connects back to the exception handling concepts covered in [[C++ Exception Handling]], since exceptions genuinely thrown on one particular thread specifically require deliberate, careful handling of their own. This note closes out the folder's coverage of modern C++ features. Revisit the [[C++]] main note for the complete map of everything covered across this entire folder.
+Multithreading directly connects back to the exception handling concepts covered in [[C++ Exception Handling]], since exceptions genuinely thrown on one particular thread specifically require deliberate, careful handling of their own. This note closes out the folder's coverage of modern C++ features. Revisit the [[Programming/Languages/C++/C++|C++]] main note for the complete map of everything covered across this entire folder.

@@ -5,7 +5,7 @@ tags:
   - calculus
 ---
 > [!Definition]
-> **Integral calculus** is the branch of [[Calculus]] that deals with **accumulation**: adding up infinitely many tiny pieces. Its main tool is the **integral**, which gives the **area under a curve** and is the reverse of the derivative.
+> **Integral calculus** is the branch of [[Mathematics/Calculus/Calculus|Calculus]] that deals with **accumulation**: adding up infinitely many tiny pieces. Its main tool is the **integral**, which gives the **area under a curve** and is the reverse of the derivative.
 
 ## Diagram
 
@@ -57,5 +57,5 @@ $$ F(4) - F(1) = \left(\frac{64}{6} + 4\right) - \left(\frac{1}{6} + 1\right) = 
 
 ## Related
 
-- [[Calculus]]
+- [[Mathematics/Calculus/Calculus|Calculus]]
 - [[Differential Calculus]] → the reverse operation
